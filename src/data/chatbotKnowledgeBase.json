@@ -1,0 +1,368 @@
+{
+  "metadata": {
+    "brandName": "WHITE SPACE — Design and Build",
+    "shortName": "WHITE SPACE",
+    "welcomeMessage": "Welcome to WHITE SPACE — Design and Build. Ask me about our studio, architecture and interior services, selected Rajkot projects, design process, or contact details.",
+    "fallbackMessage": "I couldn't find that information in our website content. Please contact WHITE SPACE for further assistance.",
+    "suggestedQuestions": [
+      "What is WHITE SPACE?",
+      "What services do you offer?",
+      "Tell me about Interior Design",
+      "Show me your selected projects",
+      "How does your design process work?",
+      "Where is your office & how to contact?"
+    ]
+  },
+  "synonyms": {
+    "about": ["about", "studio", "company", "firm", "practice", "introduction", "intro", "overview", "background", "who", "history", "experience", "years"],
+    "founder": ["founder", "owner", "principal", "akshay", "director", "head", "architectural lead", "creator", "leader", "leadership"],
+    "philosophy": ["philosophy", "ethos", "approach", "why", "choose", "values", "pillars", "principle", "belief", "mindset", "trust"],
+    "architecture": ["architecture", "architectural", "architect", "building", "structure", "structural", "massing", "elevation", "exterior", "facade"],
+    "interior": ["interior", "interiors", "decor", "millwork", "furniture", "living", "bedroom", "lighting", "palette", "room", "styling", "space"],
+    "planning": ["house planning", "planning", "plan", "floor plan", "layout", "layouts", "2d", "circulation", "daylight", "ventilation", "optimization"],
+    "visualization": ["3d", "animation", "walkthrough", "render", "renders", "visualization", "visualisation", "model", "models", "interactive", "preview", "virtual tour"],
+    "renovation": ["renovation", "renovate", "remodel", "remodeling", "remodelling", "upgrade", "modernize", "renew", "renewal", "assessment"],
+    "construction": ["construction", "construct", "build", "building", "turnkey", "execution", "execute", "contractor", "site", "foundation", "supervision", "handover"],
+    "services": ["service", "services", "capability", "capabilities", "disciplines", "offer", "offerings", "provide", "expertise", "do you do"],
+    "projects": ["project", "projects", "portfolio", "work", "works", "case study", "case studies", "examples", "gallery", "flat", "flats", "tenament", "tenaments", "office", "offices", "commercial", "residential", "saloon", "salon", "shilpan", "aashopalav", "bhk"],
+    "process": ["process", "workflow", "steps", "stages", "how it works", "methodology", "phases", "method", "from concept"],
+    "contact": ["contact", "phone", "call", "mobile", "number", "email", "mail", "address", "location", "office", "reach", "visit", "where", "rajkot", "gujarat", "pedak", "akshar", "instagram", "inquiry", "enquiry", "book", "appointment", "meet"],
+    "reviews": ["review", "reviews", "testimonial", "testimonials", "client voices", "rating", "feedback", "clients say"],
+    "brochure": ["brochure", "book", "flipbook", "monograph", "catalog", "catalogue"]
+  },
+  "disallowedUnverifiedTopics": [
+    "price",
+    "pricing",
+    "cost",
+    "rate",
+    "rates",
+    "fee",
+    "fees",
+    "charge",
+    "charges",
+    "per sq ft",
+    "per sqft",
+    "budget quote",
+    "estimate amount",
+    "rupees",
+    "inr",
+    "salary",
+    "career",
+    "careers",
+    "job",
+    "hiring",
+    "vacancy",
+    "opening hours",
+    "sunday open",
+    "closing time"
+  ],
+  "entries": [
+    {
+      "id": "greeting",
+      "category": "Greeting",
+      "keywords": ["hi", "hello", "hey", "greetings", "good morning", "good afternoon", "good evening", "namaste"],
+      "phrases": ["hi", "hello", "hey there", "good morning", "good evening"],
+      "priority": 1,
+      "answer": "Hello! Welcome to WHITE SPACE — Design and Build. I can share verified details on our studio, founder, architecture and interior services, selected Rajkot projects, turnkey workflow, and contact information. What would you like to explore?",
+      "actions": [],
+      "followUps": [
+        "What services do you offer?",
+        "Show me your selected projects",
+        "How can I contact WHITE SPACE?"
+      ]
+    },
+    {
+      "id": "about_studio",
+      "category": "About WHITE SPACE",
+      "keywords": ["about", "white space", "studio", "practice", "experience", "years", "10+ years", "who are you", "company"],
+      "phrases": ["about white space", "tell me about the studio", "who is white space", "what is white space", "how many years"],
+      "priority": 4,
+      "answer": "WHITE SPACE — Design and Build is an architectural and interior design studio with over 10+ years of experience partnering with homeowners, businesses, and communities in Rajkot, Gujarat.\n\nWe unite architectural design, structural strategy, 3D visualization, bespoke interior design, renovation, and turnkey construction under one studio—delivering spaces balanced by aesthetic restraint, daylight, precision, and durability, backed by a 5.0 client rating.",
+      "actions": [
+        { "label": "About Studio Page", "to": "/about" }
+      ],
+      "followUps": [
+        "Who is the founder?",
+        "What is your design philosophy?",
+        "What services do you offer?"
+      ]
+    },
+    {
+      "id": "about_founder",
+      "category": "Founder & Leadership",
+      "keywords": ["founder", "akshay", "owner", "principal", "consultant", "who founded", "leader"],
+      "phrases": ["about the founder", "who is akshay", "who is the founder", "principal consultant"],
+      "priority": 5,
+      "answer": "WHITE SPACE was founded by Akshay (Founder & Principal Consultant), bringing 10+ years of hands-on experience across residential architecture, interior environments, and turnkey builds.\n\nRather than separating design vision from site construction, his approach connects structural engineering, spatial planning, 3D visualization, and direct site supervision from first sketch to final handover.",
+      "actions": [
+        { "label": "Meet the Founder", "to": "/about" }
+      ],
+      "followUps": [
+        "What is your design philosophy?",
+        "How does your design process work?"
+      ]
+    },
+    {
+      "id": "design_philosophy",
+      "category": "Design Philosophy",
+      "keywords": ["philosophy", "approach", "ethos", "pillars", "why choose", "values", "client first", "innovative solutions", "project management"],
+      "phrases": ["design philosophy", "design approach", "why choose white space", "studio ethos", "core pillars"],
+      "priority": 4,
+      "answer": "Our studio philosophy is built on three verified pillars:\n\n01. Design Approach — A client-first perspective balancing beauty, natural daylight, comfort, functionality, and sustainability.\n02. Innovative Solutions — Combining modern 3D modeling, spatial efficiency, technical engineering, and contemporary construction methods.\n03. Project Management — Transparent communication, budget discipline, quality safeguarding, and on-time turnkey delivery.",
+      "actions": [
+        { "label": "Explore About Studio", "to": "/about" }
+      ],
+      "followUps": [
+        "How does your design process work?",
+        "What services do you offer?"
+      ]
+    },
+    {
+      "id": "services_overview",
+      "category": "Services Overview",
+      "keywords": ["services", "service", "capabilities", "disciplines", "expertise", "offer", "provide", "all services", "list"],
+      "phrases": ["what services do you offer", "list of services", "your services", "what do you do", "services available"],
+      "priority": 3,
+      "answer": "WHITE SPACE provides 06 integrated Design & Build disciplines under one roof:\n\n• 01 Architecture — Structural & spatial form, elevations, working drawings\n• 02 3D Animation — Exterior/interior renders, walkthroughs, live interactive preview\n• 03 House Planning — Smart 2D residential layouts, daylight & space optimization\n• 04 Interior Design — Material palettes, custom millwork, lighting & styling\n• 05 Renovation — Structural assessment, facade & spatial adaptive remodeling\n• 06 Construction — End-to-end turnkey execution & site supervision",
+      "actions": [
+        { "label": "Explore All Services", "to": "/services" }
+      ],
+      "followUps": [
+        "Tell me about Architecture",
+        "Tell me about Interior Design",
+        "Can I see 3D designs before construction?"
+      ]
+    },
+    {
+      "id": "service_architecture",
+      "category": "Architecture Service",
+      "keywords": ["architecture", "architectural", "architect", "structural", "massing", "elevation", "working drawings", "building design"],
+      "phrases": ["architecture service", "architectural design", "building planning", "structural design"],
+      "priority": 5,
+      "answer": "01 · Architecture (Structural & Spatial Form):\nWe design innovative, functional, and sustainable spaces that bring your vision to life with a clear balance of aesthetic beauty and engineering practicality.\n\nKey Deliverables:\n• Conceptual Massing & Elevation\n• Structural Coordination\n• Working Drawings & Detailing",
+      "actions": [
+        { "label": "Architecture Details", "to": "/services#architecture" }
+      ],
+      "followUps": [
+        "Tell me about House Planning",
+        "Do you handle turnkey Construction?"
+      ]
+    },
+    {
+      "id": "service_3d_animation",
+      "category": "3D Visualization",
+      "keywords": ["3d", "animation", "walkthrough", "render", "renders", "visualization", "visualisation", "interactive preview", "live preview", "artboxx"],
+      "phrases": ["3d walkthrough", "3d animation", "3d visualization", "see design before construction", "interactive 3d"],
+      "priority": 5,
+      "answer": "02 · 3D Animation & Visualization:\nExperience your home or workspace before construction begins with realistic 3D models, photorealistic renders, and interactive walkthroughs for confident decision-making.\n\nDeliverables:\n• 3D Exterior & Interior Renders\n• Walkthrough Animations\n• Live Interactive Design Preview",
+      "actions": [
+        { "label": "View 3D Services", "to": "/services#3d-animation" }
+      ],
+      "followUps": [
+        "Tell me about House Planning",
+        "Tell me about Interior Design"
+      ]
+    },
+    {
+      "id": "service_house_planning",
+      "category": "House Planning",
+      "keywords": ["house planning", "planning", "floor plan", "floor plans", "2d plan", "layout", "circulation", "daylight", "ventilation", "space optimization"],
+      "phrases": ["house planning", "floor plan", "residential planning", "2d layout"],
+      "priority": 5,
+      "answer": "03 · House Planning (Smart Residential Layouts):\nDetailed residential planning focused on comfort, durability, natural light, and making efficient use of every square foot of space.\n\nDeliverables:\n• 2D Floor Plans & Circulation\n• Daylight & Ventilation Studies\n• Space Optimization",
+      "actions": [
+        { "label": "House Planning Details", "to": "/services#house-planning" }
+      ],
+      "followUps": [
+        "Tell me about 3D Animation",
+        "Show me your selected projects"
+      ]
+    },
+    {
+      "id": "service_interior_design",
+      "category": "Interior Design",
+      "keywords": ["interior", "interiors", "interior design", "millwork", "lighting", "furniture", "living room", "bedroom", "material palette", "home interior", "office interior"],
+      "phrases": ["interior design", "interior services", "bespoke interiors", "home interior design"],
+      "priority": 5,
+      "answer": "04 · Interior Design (Bespoke Living & Workspaces):\nWe transform residential and office interiors into cohesive, comfortable, and refined spaces tailored to your lifestyle—balancing neutral color palettes, layered lighting, and custom millwork.\n\nDeliverables:\n• Material & Finish Palettes\n• Custom Millwork & Lighting\n• Residential & Office Interiors",
+      "actions": [
+        { "label": "Interior Design Service", "to": "/services#interior-design" },
+        { "label": "Open Visual Gallery", "to": "/gallery" }
+      ],
+      "followUps": [
+        "Show me your selected projects",
+        "Tell me about 3D Animation"
+      ]
+    },
+    {
+      "id": "service_renovation",
+      "category": "Renovation",
+      "keywords": ["renovation", "renovate", "remodel", "remodeling", "remodelling", "upgrade", "old home", "adaptive", "renewal"],
+      "phrases": ["home renovation", "remodeling service", "upgrade existing house", "renovation work"],
+      "priority": 5,
+      "answer": "05 · Renovation (Adaptive Remodeling):\nWe upgrade and reimagine existing structures with contemporary design and smart layout solutions while preserving structural strength.\n\nDeliverables:\n• Structural Assessment\n• Facade & Spatial Renewal\n• Modern Systems Integration",
+      "actions": [
+        { "label": "Renovation Details", "to": "/services#renovation" }
+      ],
+      "followUps": [
+        "Do you handle turnkey Construction?",
+        "How can I contact WHITE SPACE?"
+      ]
+    },
+    {
+      "id": "service_construction",
+      "category": "Turnkey Construction",
+      "keywords": ["construction", "turnkey", "build", "execution", "site supervision", "contractor", "foundation", "handover", "design and build"],
+      "phrases": ["turnkey construction", "construction service", "design and build", "end to end execution"],
+      "priority": 5,
+      "answer": "06 · Construction (Turnkey Execution):\nFrom foundation brickworks to final interior finishing, WHITE SPACE delivers complete construction services with precision, material supervision, budget discipline, and on-time turnkey handover.\n\nDeliverables:\n• End-to-End Site Execution\n• Quality & Material Supervision\n• On-Time Turnkey Handover",
+      "actions": [
+        { "label": "Construction Details", "to": "/services#construction" }
+      ],
+      "followUps": [
+        "How does your design process work?",
+        "How can I contact WHITE SPACE?"
+      ]
+    },
+    {
+      "id": "projects_overview",
+      "category": "Selected Projects",
+      "keywords": ["projects", "project", "portfolio", "works", "examples", "case studies", "typologies", "categories", "built"],
+      "phrases": ["selected projects", "your projects", "view portfolio", "show projects", "what projects have you done"],
+      "priority": 4,
+      "answer": "Our portfolio spans four core typologies across Rajkot: Flat, Tenament, Office, and Commercial.\n\nFeatured Projects on the website:\n• 4 BHK Tenament-1 & 4 BHK Tenament-2\n• Aashopalav Green Society (Tenament)\n• Residence with Salon (Mixed-Use Tenament & Commercial)\n• Shilpan Mega (3 BHK Flat)\n• 4 BHK — Premium Category (3000 sq. ft carpet)\n• 4 BHK — Luxury Category (3700 sq. ft carpet)\n• Office 1 (Office Premium Category)",
+      "actions": [
+        { "label": "View All Projects", "to": "/projects" },
+        { "label": "Visual Gallery", "to": "/gallery" }
+      ],
+      "followUps": [
+        "Tell me about 4 BHK Flat projects",
+        "Tell me about Tenament projects",
+        "Tell me about Office & Commercial work"
+      ]
+    },
+    {
+      "id": "projects_flats",
+      "category": "Residential Flat Projects",
+      "keywords": ["flat", "flats", "apartment", "3 bhk", "4 bhk", "shilpan", "3000", "3700", "luxury category", "premium category"],
+      "phrases": ["flat projects", "4 bhk flat", "3 bhk flat", "shilpan mega", "luxury flat", "premium flat"],
+      "priority": 5,
+      "answer": "Featured Flat & Apartment Projects by WHITE SPACE:\n\n• 4 BHK — Luxury Category: 4 BHK 3700 sq. ft carpet luxury category residence.\n• 4 BHK — Premium Category: 4 BHK 3000 sq. ft carpet premium category residence.\n• Shilpan Mega: 3 BHK Flat designed with complete modern facilities.",
+      "actions": [
+        { "label": "Browse Flat Projects", "to": "/project/1" }
+      ],
+      "followUps": [
+        "Tell me about Tenament projects",
+        "Tell me about Interior Design"
+      ]
+    },
+    {
+      "id": "projects_tenaments",
+      "category": "Tenament & Mixed-Use Projects",
+      "keywords": ["tenament", "tenaments", "aashopalav", "saloon", "salon", "residance", "residence", "independent house"],
+      "phrases": ["tenament projects", "aashopalav", "residence with salon", "4 bhk tenament"],
+      "priority": 5,
+      "answer": "Featured Tenament & Mixed-Use Projects by WHITE SPACE:\n\n• 4 BHK Tenament-1 & 4 BHK Tenament-2: Modern independent tenament homes equipped with full residential facilities.\n• Aashopalav Green Society: Tenament residence featuring modern exterior and functional interior planning.\n• Residence with Salon: Combined residential tenament and commercial salon space thoughtfully zoned under one structure.",
+      "actions": [
+        { "label": "Browse Tenament Works", "to": "/project/2" }
+      ],
+      "followUps": [
+        "Tell me about Flat projects",
+        "Tell me about Office & Commercial work"
+      ]
+    },
+    {
+      "id": "projects_office_commercial",
+      "category": "Office & Commercial Projects",
+      "keywords": ["office", "offices", "workspace", "commercial", "salon", "office 1"],
+      "phrases": ["office project", "commercial work", "workspace interiors", "office interiors"],
+      "priority": 5,
+      "answer": "WHITE SPACE designs and builds workspaces and commercial environments, including:\n\n• Office 1 (Office Premium Category): Contemporary workspace and office interior design.\n• Residence with Salon (Mixed-Use): Integrated commercial salon zoning paired cleanly with residential living.",
+      "actions": [
+        { "label": "Browse Office Projects", "to": "/project/3" },
+        { "label": "Browse Commercial", "to": "/project/4" }
+      ],
+      "followUps": [
+        "What services do you offer?",
+        "How can I contact WHITE SPACE?"
+      ]
+    },
+    {
+      "id": "design_process",
+      "category": "Design & Execution Process",
+      "keywords": ["process", "workflow", "steps", "stages", "how it works", "how do you work", "phases", "execution flow"],
+      "phrases": ["design process", "execution process", "how does your process work", "workflow from concept"],
+      "priority": 5,
+      "answer": "WHITE SPACE follows an integrated, accountable 4-stage workflow:\n\n01. Site Brief & House Planning — Understanding your vision, site conditions, 2D floor plans, daylight, and space efficiency.\n02. Architectural Concept & 3D Walkthrough — Photorealistic 3D models and live interactive walkthroughs so you finalize finishes before site work starts.\n03. Working Drawings & Material Selection — Structural coordination, working drawings, custom millwork, and finish palettes.\n04. Turnkey Execution & Handover — Disciplined site supervision from foundation to final finish for on-time handover.",
+      "actions": [
+        { "label": "Start a Project", "to": "/contact" }
+      ],
+      "followUps": [
+        "Tell me about 3D Animation",
+        "Who is the founder?"
+      ]
+    },
+    {
+      "id": "contact_info",
+      "category": "Contact Information",
+      "keywords": ["contact", "phone", "call", "mobile", "number", "email", "mail", "address", "location", "office", "where", "rajkot", "gujarat", "akshar heights", "pedak road", "instagram", "reach"],
+      "phrases": ["contact information", "how to contact", "phone number", "email address", "office address", "studio location", "where are you located"],
+      "priority": 5,
+      "answer": "You can reach WHITE SPACE — Design and Build directly:\n\n• Phone: +91 7405043570\n• Email: studio@whitespace-designbuild.com\n• Studio Address: 1st floor, Akshar Heights, 120, opp. Pedak Road, 2-Gandhi Smruti Society, Patel Nagar, Arya Nagar, Rajkot, Gujarat 360003\n\nYou can also send a project inquiry through our Contact page.",
+      "actions": [
+        { "label": "Open Contact Page", "to": "/contact" },
+        { "label": "Call +91 7405043570", "href": "tel:+917405043570" },
+        { "label": "Email Studio", "href": "mailto:studio@whitespace-designbuild.com" }
+      ],
+      "followUps": [
+        "What services do you offer?",
+        "What is your project inquiry process?"
+      ]
+    },
+    {
+      "id": "client_reviews",
+      "category": "Client Reviews",
+      "keywords": ["review", "reviews", "testimonial", "testimonials", "rating", "feedback", "client voices", "5.0"],
+      "phrases": ["client reviews", "client feedback", "testimonials", "client rating"],
+      "priority": 4,
+      "answer": "WHITE SPACE maintains a 5.0 Client Rating across verified residential, renovation, office, and turnkey client reviews. Clients highlight our balanced spatial layouts, neutral material palettes, helpful 3D walkthrough previews, transparent site supervision, and timely turnkey execution.",
+      "actions": [
+        { "label": "Explore Home Page", "to": "/" }
+      ],
+      "followUps": [
+        "Show me your selected projects",
+        "How can I contact WHITE SPACE?"
+      ]
+    },
+    {
+      "id": "faq_virtual_brochure",
+      "category": "Virtual Brochure & Visuals",
+      "keywords": ["brochure", "virtual brochure", "flipbook", "monograph", "gallery", "photos", "images"],
+      "phrases": ["virtual brochure", "studio brochure", "photo gallery", "visual gallery"],
+      "priority": 4,
+      "answer": "You can explore our interactive 10-page Virtual Brochure directly from the top navigation bar (\"Virtual Brochure\") for a curated studio monograph, or browse architectural and interior plates in our Visual Gallery.",
+      "actions": [
+        { "label": "Open Gallery", "to": "/gallery" }
+      ],
+      "followUps": [
+        "What services do you offer?",
+        "Show me your selected projects"
+      ]
+    },
+    {
+      "id": "faq_turnkey_scope",
+      "category": "Frequently Asked Questions",
+      "keywords": ["both design and construction", "single roof", "end to end", "full project", "start a project", "inquiry", "how to start", "consultation"],
+      "phrases": ["do you handle both design and construction", "complete design and build", "how do i start a project", "project consultation"],
+      "priority": 4,
+      "answer": "Yes—WHITE SPACE is a single-point Design and Build studio. Under Akshay's supervision, we handle architectural design, house planning, 3D visualization, interior detailing, and turnkey site execution under one roof.\n\nTo start a project, share your requirements via our Contact page form or call +91 7405043570.",
+      "actions": [
+        { "label": "Start a Conversation", "to": "/contact" }
+      ],
+      "followUps": [
+        "Where is your office & how to contact?",
+        "How does your design process work?"
+      ]
+    }
+  ]
+}

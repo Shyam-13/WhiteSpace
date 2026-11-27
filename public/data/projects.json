@@ -1,0 +1,78 @@
+
+
+[
+    {
+    "propertyID": 2,
+    "categoryID": 2,
+    "propertyName": "4 bhk tenament-1",
+    "propertyType": "Tenament 1",
+    "description": "3 BHK with all facilities",
+    "mainImagePath": "/img/properties/2/1.webp",
+    "createdAt": "2026-01-21 14:27:18"
+  },  
+
+  {
+    "propertyID": 3,
+    "categoryID": 2,
+    "propertyName": "4 bhk tenament-2",
+    "propertyType": "Tenament 1",
+    "description": "3 BHK with all facilities",
+    "mainImagePath": "/img/properties/3/1.webp",
+    "createdAt": "2025-08-24 14:27:18"
+  },
+    {
+    "propertyID": 4,
+    "categoryID": 2,
+    "propertyName": "Aashopalav Grenn Society",
+    "propertyType": "Tenament 2",
+    "description": "3 BHK with all facilities",
+    "mainImagePath": "/img/properties/4/1.webp",
+    "createdAt": "2026-01-12 18:26:36"
+  },
+    
+  {
+    "propertyID": 5,
+    "categoryID": 2,
+    "propertyName": "Residance with Saloon ",
+    "propertyType": "Tenament 4  saloon",
+    "description": "commercial with all facilities",
+    "mainImagePath": "/img/properties/5/1.webp",
+    "createdAt": "2026-01-21 19:02:36"
+  },
+    {
+    "propertyID": 6,
+    "categoryID": 1,
+    "propertyName": "Shilpan mega",
+    "propertyType": "3 bhk Flat",
+    "description": "3 BHK with all facilities",
+    "mainImagePath": "/img/properties/6/1.webp",
+    "createdAt": "2026-01-27 18:27:18"
+  },
+  {
+    "propertyID": 7,
+    "categoryID": 1,
+    "propertyName": "4bhk - premium category",
+    "propertyType": "4bhk 3000 sq. Ft carpet",
+    "description": "4bhk 3000 sq. Ft carpet premium category",
+    "mainImagePath": "/img/properties/7/1.webp",
+    "createdAt": "2026-01-27 18:27:18"
+  },
+  {
+    "propertyID": 8,
+    "categoryID": 1,
+    "propertyName": "4bhk - luxury category",
+    "propertyType": "4bhk 3700  sq. Ft carpet",
+    "description": "4bhk 3700  sq. Ft carpet luxury category",
+    "mainImagePath": "/img/properties/8/1.webp",
+    "createdAt": "2026-01-27 18:27:18"
+  },
+  {
+    "propertyID": 9,
+    "categoryID": 3,
+    "propertyName": "Office 1",
+    "propertyType": "Office premium category",
+    "description": "Office premium category",
+    "mainImagePath": "/img/properties/9/1.webp",
+    "createdAt": "2026-01-27 18:27:18"
+  }
+]

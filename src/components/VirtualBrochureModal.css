@@ -1,0 +1,1274 @@
+/* ==========================================================================
+   WHITE SPACE — Virtual Brochure / Digital Flipbook Modal
+   Editorial Obsidian Theatre Stage + Warm Ivory Architectural Monograph Pages
+   ========================================================================== */
+
+.ws-brochure-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 100vw;
+  height: 100dvh;
+  z-index: 1200;
+  background: radial-gradient(circle at 50% 35%, #232421 0%, #141513 65%, #0d0e0c 100%);
+  color: var(--text-on-dark);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Top Studio Chrome ---------- */
+.ws-brochure-bar {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem clamp(0.65rem, 2.5vw, 1.85rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(20, 21, 19, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 4;
+}
+
+.ws-brochure-bar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ws-brochure-bar__mark {
+  width: 22px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .ws-brochure-bar__mark {
+    width: 26px;
+    height: 24px;
+  }
+}
+
+.ws-brochure-bar__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.12;
+}
+
+.ws-brochure-bar__kicker {
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-brochure-bar__title {
+  font-size: clamp(0.84rem, 1.8vw, 1.08rem);
+  color: var(--text-on-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-brochure-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.ws-brochure-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-on-dark);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .ws-brochure-icon-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 0.6rem;
+  }
+}
+
+.ws-brochure-icon-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: rgba(168, 139, 99, 0.18);
+  color: #ffffff;
+}
+
+.ws-brochure-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ws-brochure-icon-btn--close {
+  border-color: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ws-brochure-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.ws-brochure-zoom-group .ws-brochure-icon-btn {
+  border: none;
+  background: transparent;
+}
+
+.ws-brochure-zoom-val {
+  min-width: 38px;
+  text-align: center;
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: var(--text-on-dark);
+  border-inline: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.38rem 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .ws-brochure-zoom-val {
+    min-width: 46px;
+    font-size: 0.68rem;
+    padding: 0.45rem 0.35rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .ws-brochure-hide-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .ws-brochure-hide-tablet {
+    display: none;
+  }
+}
+
+/* ---------- Center Book Viewport ---------- */
+.ws-brochure-viewport {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.5rem, 1.8vh, 1.5rem) clamp(0.45rem, 2.8vw, 3.25rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ws-brochure-viewport.is-zoomed {
+  align-items: flex-start;
+  justify-content: flex-start;
+  cursor: grab;
+}
+
+.ws-brochure-zoom-box {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ws-brochure-stage-zoom {
+  position: relative;
+  transform-origin: top left;
+  transition: transform 0.25s var(--ease-editorial);
+}
+
+.ws-brochure-side-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(24, 25, 23, 0.78);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.ws-brochure-side-arrow:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #181917;
+}
+
+.ws-brochure-side-arrow:disabled {
+  opacity: 0.22;
+  cursor: not-allowed;
+}
+
+.ws-brochure-side-arrow--prev {
+  left: clamp(0.75rem, 2vw, 1.75rem);
+}
+
+.ws-brochure-side-arrow--next {
+  right: clamp(0.75rem, 2vw, 1.75rem);
+}
+
+@media (min-width: 900px) {
+  .ws-brochure-side-arrow {
+    display: inline-flex;
+  }
+}
+
+.ws-brochure-stage-outer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.ws-brochure-book-shell {
+  position: relative;
+  margin: 0 auto;
+  filter: drop-shadow(0 28px 50px rgba(0, 0, 0, 0.55));
+}
+
+.ws-brochure-book-shell.is-scaled {
+  pointer-events: none;
+}
+
+.ws-brochure-book-shell.is-scaled a,
+.ws-brochure-book-shell.is-scaled button {
+  pointer-events: auto;
+}
+
+/* Smooth cover centering only when two-page desktop spread shows single cover */
+@media (min-width: 820px) {
+  .ws-brochure-stage-outer.is-landscape.is-front-cover {
+    transform: translateX(-25%);
+  }
+
+  .ws-brochure-stage-outer.is-landscape.is-back-cover {
+    transform: translateX(25%);
+  }
+}
+
+.ws-brochure-hint-pill {
+  position: absolute;
+  bottom: 0.45rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(20, 21, 19, 0.82);
+  color: var(--text-on-dark-muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .ws-brochure-hint-pill {
+    display: none;
+  }
+}
+
+/* Hidden React staging container used as clean source templates for PageFlip clones */
+.ws-brochure-source-staging {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Individual Book Sheet Styling (Warm Ivory Editorial) ---------- */
+.ws-sheet {
+  width: 100%;
+  height: 100%;
+  background-color: #fbfaf7;
+  color: var(--text-primary);
+  overflow: hidden;
+  position: relative;
+  user-select: none;
+  box-shadow: inset 0 0 0 1px rgba(32, 33, 31, 0.08);
+}
+
+/* Paper grain & spine depth shading for left/right spread sides */
+.ws-sheet.--left::after,
+.ws-sheet.--right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ws-sheet.--left::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(24, 25, 23, 0.11), rgba(24, 25, 23, 0));
+}
+
+.ws-sheet.--right::after {
+  left: 0;
+  background: linear-gradient(to right, rgba(24, 25, 23, 0.11), rgba(24, 25, 23, 0));
+}
+
+.ws-sheet--hard {
+  background-color: #181917;
+  color: var(--text-on-dark);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.ws-sheet--hard.--left::after,
+.ws-sheet--hard.--right::after {
+  width: 16px;
+}
+
+.ws-sheet__inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1rem, 2.5vw, 2.1rem) clamp(1rem, 2.4vw, 2rem) clamp(0.85rem, 2vw, 1.5rem);
+  position: relative;
+}
+
+.ws-sheet__inner--cover {
+  padding: 0;
+}
+
+/* Header & Footer inside brochure pages */
+.ws-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #e6e4dd;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+}
+
+.ws-sheet__eyebrow {
+  font-size: clamp(0.56rem, 0.9vw, 0.66rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ws-sheet__folio-tag {
+  font-size: clamp(0.54rem, 0.8vw, 0.62rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ws-sheet__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.55rem;
+  margin-top: 0.6rem;
+  border-top: 1px solid #e6e4dd;
+  font-size: clamp(0.56rem, 0.8vw, 0.64rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.ws-sheet__foot-num {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.ws-sheet__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.55rem, 1.2vw, 0.9rem);
+}
+
+.ws-sheet__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.15vw, 1.72rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.ws-sheet__title em {
+  font-style: italic;
+  color: var(--accent-hover);
+}
+
+.ws-sheet__lead {
+  font-size: clamp(0.72rem, 1.05vw, 0.84rem);
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.ws-sheet__copy {
+  font-size: clamp(0.68rem, 0.96vw, 0.78rem);
+  line-height: 1.52;
+  color: var(--text-secondary);
+}
+
+/* ---------- Page 01: Hardcover Front Cover ---------- */
+.ws-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(1.2rem, 3vw, 2.25rem);
+  background: #181917;
+  color: #f7f7f5;
+}
+
+.ws-cover__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ws-cover__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0.42;
+}
+
+.ws-cover__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(16, 17, 15, 0.88) 0%,
+    rgba(16, 17, 15, 0.42) 48%,
+    rgba(16, 17, 15, 0.94) 100%
+  );
+}
+
+.ws-cover__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding-bottom: 0.8rem;
+}
+
+.ws-cover__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ws-cover__brand-mark {
+  width: 30px;
+  height: 28px;
+}
+
+.ws-cover__brand-title {
+  display: block;
+  font-size: clamp(0.75rem, 1.3vw, 0.92rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+}
+
+.ws-cover__brand-sub {
+  display: block;
+  font-size: 0.54rem;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.ws-cover__issue {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(247, 247, 245, 0.72);
+}
+
+.ws-cover__center {
+  position: relative;
+  z-index: 2;
+  align-self: end;
+  padding-bottom: clamp(1rem, 2.5vw, 1.8rem);
+}
+
+.ws-cover__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.65rem;
+}
+
+.ws-cover__kicker::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.ws-cover__headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.1vw, 2.45rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin-bottom: 0.7rem;
+}
+
+.ws-cover__headline em {
+  font-style: italic;
+  color: #d9be97;
+}
+
+.ws-cover__desc {
+  font-size: clamp(0.72rem, 1.05vw, 0.85rem);
+  line-height: 1.55;
+  color: rgba(247, 247, 245, 0.82);
+  max-width: 38ch;
+}
+
+.ws-cover__bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(247, 247, 245, 0.72);
+}
+
+.ws-cover__cta-cue {
+  color: #d9be97;
+  font-weight: 600;
+}
+
+/* ---------- Photo Blocks & Editorial Grids ---------- */
+.ws-sheet-photo {
+  position: relative;
+  overflow: hidden;
+  background: #eceae4;
+  border: 1px solid rgba(32, 33, 31, 0.08);
+  flex: 1 1 auto;
+  min-height: 92px;
+}
+
+.ws-sheet-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ws-sheet-photo--tall {
+  min-height: 120px;
+}
+
+.ws-sheet-photo--banner {
+  max-height: 44%;
+  min-height: 96px;
+}
+
+.ws-sheet-caption {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ws-sheet-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #e6e4dd;
+  flex-shrink: 0;
+}
+
+.ws-sheet-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+  color: var(--text-primary);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.ws-sheet-stat span {
+  display: block;
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.18rem;
+}
+
+/* Page 03: About Us + Founder */
+.ws-sheet-diptych {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 0.55rem;
+  min-height: 105px;
+  flex: 1 1 auto;
+}
+
+.ws-sheet-quote {
+  border-left: 2px solid var(--accent);
+  padding-left: 0.7rem;
+  background: #f3f1ec;
+  padding-block: 0.48rem;
+  padding-right: 0.65rem;
+}
+
+.ws-sheet-quote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.72rem, 1.05vw, 0.84rem);
+  line-height: 1.42;
+  color: var(--text-primary);
+}
+
+.ws-sheet-quote cite {
+  display: block;
+  margin-top: 0.28rem;
+  font-style: normal;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+  font-weight: 600;
+}
+
+/* Page 04: Pillars List */
+.ws-sheet-pillars {
+  display: grid;
+  gap: 0.45rem;
+  flex: 1 1 auto;
+}
+
+.ws-sheet-pillar {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 0.55rem;
+  padding: 0.52rem 0.65rem;
+  background: #f4f2ed;
+  border: 1px solid #e6e4dd;
+}
+
+.ws-sheet-pillar__num {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: var(--accent-hover);
+  font-weight: 500;
+}
+
+.ws-sheet-pillar__title {
+  font-family: var(--font-display);
+  font-size: clamp(0.84rem, 1.25vw, 0.96rem);
+  color: var(--text-primary);
+  margin-bottom: 0.14rem;
+}
+
+.ws-sheet-pillar__desc {
+  font-size: clamp(0.64rem, 0.9vw, 0.73rem);
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+/* Page 05: Services Index Grid */
+.ws-sheet-services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  flex: 1 1 auto;
+}
+
+.ws-sheet-srv-card {
+  padding: 0.52rem 0.6rem;
+  background: #f5f3ee;
+  border: 1px solid #e6e4dd;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.ws-sheet-srv-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.ws-sheet-srv-card__num {
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-hover);
+  font-weight: 700;
+}
+
+.ws-sheet-srv-card__sub {
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.ws-sheet-srv-card h4 {
+  font-family: var(--font-display);
+  font-size: clamp(0.84rem, 1.2vw, 0.96rem);
+  color: var(--text-primary);
+}
+
+.ws-sheet-srv-card p {
+  font-size: clamp(0.61rem, 0.82vw, 0.69rem);
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+/* Pages 06 & 07: Deliverables + Dual Photography */
+.ws-sheet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ws-sheet-tags li {
+  font-size: clamp(0.56rem, 0.78vw, 0.64rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background: #f2efe8;
+  border: 1px solid #e2dfd5;
+  padding: 0.22rem 0.48rem;
+}
+
+.ws-sheet-dual-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  flex: 1 1 auto;
+  min-height: 110px;
+}
+
+.ws-sheet-spec-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.ws-sheet-spec-box {
+  padding: 0.5rem 0.6rem;
+  background: #f4f2ed;
+  border-top: 2px solid var(--accent);
+}
+
+.ws-sheet-spec-box h4 {
+  font-family: var(--font-display);
+  font-size: clamp(0.82rem, 1.15vw, 0.94rem);
+  color: var(--text-primary);
+  margin-bottom: 0.22rem;
+}
+
+.ws-sheet-spec-box p {
+  font-size: clamp(0.6rem, 0.82vw, 0.69rem);
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* Page 08: Selected Projects 2x2 Mosaic */
+.ws-sheet-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.ws-sheet-proj-tile {
+  display: flex;
+  flex-direction: column;
+  background: #f5f3ee;
+  border: 1px solid #e6e4dd;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.ws-sheet-proj-tile__img {
+  flex: 1 1 auto;
+  min-height: 60px;
+  overflow: hidden;
+}
+
+.ws-sheet-proj-tile__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ws-sheet-proj-tile__meta {
+  padding: 0.36rem 0.5rem;
+  background: #fbfaf7;
+}
+
+.ws-sheet-proj-tile__meta strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(0.74rem, 1vw, 0.86rem);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-sheet-proj-tile__meta span {
+  display: block;
+  font-size: clamp(0.54rem, 0.72vw, 0.62rem);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Page 09: Our Process Timeline */
+.ws-sheet-process {
+  display: grid;
+  gap: 0.38rem;
+  flex: 1 1 auto;
+}
+
+.ws-sheet-step {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.42rem 0.55rem;
+  border-bottom: 1px solid #e6e4dd;
+}
+
+.ws-sheet-step:last-child {
+  border-bottom: none;
+}
+
+.ws-sheet-step__num {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--accent-hover);
+  font-weight: 600;
+}
+
+.ws-sheet-step h4 {
+  font-family: var(--font-display);
+  font-size: clamp(0.78rem, 1.12vw, 0.9rem);
+  color: var(--text-primary);
+  margin-bottom: 0.1rem;
+}
+
+.ws-sheet-step p {
+  font-size: clamp(0.6rem, 0.84vw, 0.7rem);
+  line-height: 1.38;
+  color: var(--text-secondary);
+}
+
+/* Page 10: Back Cover / Contact */
+.ws-backcover {
+  width: 100%;
+  height: 100%;
+  padding: clamp(1.15rem, 2.8vw, 2.15rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(circle at 80% 18%, rgba(168, 139, 99, 0.16), transparent 55%), #181917;
+  color: #f7f7f5;
+}
+
+.ws-backcover__eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ws-backcover__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+  line-height: 1.1;
+  color: #ffffff;
+  margin-top: 0.45rem;
+  margin-bottom: 0.55rem;
+}
+
+.ws-backcover__sub {
+  font-size: clamp(0.7rem, 0.98vw, 0.82rem);
+  line-height: 1.5;
+  color: rgba(247, 247, 245, 0.76);
+  max-width: 38ch;
+}
+
+.ws-backcover__cards {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 0.65rem;
+}
+
+.ws-backcover__item {
+  padding: 0.52rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ws-backcover__item span {
+  display: block;
+  font-size: 0.54rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.15rem;
+}
+
+.ws-backcover__item a,
+.ws-backcover__item p {
+  font-size: clamp(0.66rem, 0.92vw, 0.76rem);
+  line-height: 1.42;
+  color: #f7f7f5;
+  word-break: break-word;
+}
+
+.ws-backcover__item a:hover {
+  color: #d9be97;
+}
+
+.ws-backcover__cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+.ws-backcover__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.05rem;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #181917;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.ws-backcover__btn:hover {
+  background: #d9be97;
+}
+
+.ws-backcover__btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.ws-backcover__btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ws-backcover__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(247, 247, 245, 0.58);
+}
+
+/* ---------- Tight Mobile Text Adjustments inside Sheet (< 480px) ---------- */
+@media (max-width: 479px) {
+  .ws-sheet__inner {
+    padding: 0.72rem 0.76rem 0.62rem;
+  }
+
+  .ws-sheet__head {
+    margin-bottom: 0.4rem;
+    padding-bottom: 0.36rem;
+  }
+
+  .ws-sheet__foot {
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+  }
+
+  .ws-sheet__body {
+    gap: 0.38rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .ws-sheet__title {
+    font-size: 0.96rem;
+  }
+
+  .ws-sheet__lead,
+  .ws-sheet__copy {
+    font-size: 0.66rem;
+    line-height: 1.4;
+  }
+
+  .ws-sheet-photo {
+    min-height: 64px;
+  }
+
+  .ws-sheet-services-grid {
+    gap: 0.34rem;
+  }
+
+  .ws-sheet-srv-card {
+    padding: 0.34rem 0.42rem;
+  }
+
+  .ws-sheet-srv-card h4 {
+    font-size: 0.74rem;
+  }
+
+  .ws-sheet-srv-card p {
+    font-size: 0.56rem;
+    line-height: 1.28;
+  }
+
+  .ws-sheet-pillar {
+    padding: 0.34rem 0.44rem;
+    gap: 0.38rem;
+  }
+
+  .ws-sheet-step {
+    padding: 0.28rem 0.36rem;
+  }
+
+  .ws-backcover {
+    padding: 0.82rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .ws-backcover__title {
+    font-size: 1.15rem;
+    margin-top: 0.3rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .ws-backcover__sub {
+    font-size: 0.66rem;
+    line-height: 1.4;
+  }
+
+  .ws-backcover__cards {
+    gap: 0.32rem;
+    margin-block: 0.35rem;
+  }
+
+  .ws-backcover__item {
+    padding: 0.36rem 0.5rem;
+  }
+
+  .ws-backcover__item a,
+  .ws-backcover__item p {
+    font-size: 0.62rem;
+  }
+}
+
+/* ---------- Bottom Navigation Deck ---------- */
+.ws-brochure-dock {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem clamp(0.65rem, 2.5vw, 1.85rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(20, 21, 19, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 4;
+}
+
+.ws-brochure-dock__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.ws-brochure-dock__counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 62px;
+  justify-content: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--text-on-dark);
+  font-weight: 600;
+}
+
+.ws-brochure-dock__counter span {
+  color: var(--text-on-dark-muted);
+  font-weight: 400;
+}
+
+.ws-brochure-dock__chapters {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-block: 0.15rem;
+}
+
+.ws-brochure-dock__chapters::-webkit-scrollbar {
+  display: none;
+}
+
+.ws-brochure-page-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  height: 32px;
+  padding: 0 0.62rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-on-dark-muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.ws-brochure-page-pill:hover {
+  border-color: rgba(168, 139, 99, 0.65);
+  color: #ffffff;
+}
+
+.ws-brochure-page-pill.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #181917;
+  font-weight: 700;
+}
+
+.ws-brochure-page-pill__label {
+  display: none;
+}
+
+@media (min-width: 1120px) {
+  .ws-brochure-page-pill__label {
+    display: inline;
+  }
+}
+
+@media (max-width: 767px) {
+  .ws-brochure-dock {
+    flex-direction: column-reverse;
+    gap: 0.5rem;
+    padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+  }
+
+  .ws-brochure-dock__chapters {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .ws-brochure-dock__nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-brochure-stage-outer,
+  .ws-brochure-stage-zoom {
+    transition: none;
+  }
+}

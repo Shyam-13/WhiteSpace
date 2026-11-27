@@ -1,0 +1,92 @@
+.ws-privacy-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  transition: color 0.25s ease;
+}
+
+.ws-privacy-back:hover {
+  color: var(--accent);
+}
+
+.ws-privacy-body {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  background-color: var(--bg-primary);
+}
+
+.ws-privacy-grid {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.ws-privacy-section {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 1.25rem;
+  padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-top: 1px solid var(--border-light);
+}
+
+.ws-privacy-section:last-child {
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ws-privacy-num {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  padding-top: 0.45rem;
+}
+
+.ws-privacy-section h2 {
+  margin-bottom: 0.85rem;
+  color: var(--text-primary);
+}
+
+.ws-privacy-section p {
+  font-size: 0.98rem;
+  line-height: 1.78;
+  color: var(--text-secondary);
+}
+
+.ws-privacy-inline-link {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ws-privacy-contact-card {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.4rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ws-privacy-contact-card > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.ws-privacy-contact-card svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.ws-privacy-contact-card a:hover {
+  color: var(--accent-hover);
+}

@@ -1,0 +1,295 @@
+.ws-voices-curved {
+  position: relative;
+  background-color: var(--bg-secondary);
+  padding-block: clamp(4.5rem, 8.5vw, 7.25rem);
+  border-top: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+.ws-voices-curved__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+@media (min-width: 768px) {
+  .ws-voices-curved__head {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.ws-voices-curved__title {
+  margin-top: 0.85rem;
+  max-width: 19ch;
+}
+
+.ws-voices-curved__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.ws-voices-curved__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.35rem;
+}
+
+.ws-voices-curved__arrows {
+  display: inline-flex;
+  gap: 0.6rem;
+}
+
+/* Curved 3D perspective stage */
+.ws-voices-curved__stage {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 48vh, 420px);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.ws-voices-curved__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.ws-voices-curved__perspective {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1450px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+}
+
+.ws-voices-curved__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.ws-voices-curved__card-inner {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: 0 22px 54px -22px rgba(32, 33, 31, 0.16);
+  transition: transform 0.45s var(--ease-editorial), border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.ws-voices-curved__card:hover .ws-voices-curved__card-inner {
+  transform: scale(1.035);
+  border-color: var(--accent);
+  box-shadow: 0 28px 66px -20px rgba(32, 33, 31, 0.24);
+}
+
+.ws-voices-curved__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ws-voices-curved__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.ws-voices-curved__tag {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ws-voices-curved__quote {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+  line-height: 1.52;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ws-voices-curved__author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.ws-voices-curved__author img,
+.ws-voices-curved__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ws-voices-curved__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.ws-voices-curved__author strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ws-voices-curved__author span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.ws-voices-curved__foot {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .ws-voices-curved__foot {
+    flex-direction: row;
+  }
+}
+
+.ws-voices-curved__foot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--text-primary);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ws-voices-curved__foot-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* All Reviews Popup Modal */
+.ws-reviews-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background-color: rgba(24, 25, 23, 0.76);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.ws-reviews-modal {
+  width: 100%;
+  max-width: 1040px;
+  max-height: 88vh;
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-elevated);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ws-reviews-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--border-light);
+  background-color: var(--bg-secondary);
+}
+
+.ws-reviews-modal__title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+}
+
+.ws-reviews-modal__close {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-light);
+  background-color: #ffffff;
+  color: var(--text-primary);
+}
+
+.ws-reviews-modal__close:hover {
+  background-color: var(--text-primary);
+  color: #ffffff;
+}
+
+.ws-reviews-modal__body {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  overflow-y: auto;
+}
+
+.ws-reviews-modal__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .ws-reviews-modal__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.ws-reviews-modal__item {
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-secondary);
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+.ws-reviews-modal__quote {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}

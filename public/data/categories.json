@@ -1,0 +1,6 @@
+[
+  { "categoryID": 1, "name": "Flat" },
+  { "categoryID": 2, "name": "Tenament" },
+  { "categoryID": 3, "name": "Office" },
+  { "categoryID": 4, "name": "Commercial" }
+]

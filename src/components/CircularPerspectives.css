@@ -1,0 +1,211 @@
+.ws-curved-gallery {
+  position: relative;
+  background-color: #ffffff;
+  padding-block: clamp(4.5rem, 8.5vw, 7.25rem);
+  border-block: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+.ws-curved-gallery__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+@media (min-width: 768px) {
+  .ws-curved-gallery__head {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.ws-curved-gallery__title {
+  margin-top: 0.85rem;
+  max-width: 19ch;
+}
+
+.ws-curved-gallery__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.ws-curved-gallery__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.35rem;
+}
+
+.ws-curved-gallery__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ws-curved-gallery__btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background-color: #ffffff;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.ws-curved-gallery__btn:hover {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: #ffffff;
+}
+
+.ws-curved-gallery__btn:active {
+  transform: scale(0.95);
+}
+
+/* Full-width panoramic 3D curved arc viewport */
+.ws-curved-gallery__stage {
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 56vh, 520px);
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.ws-curved-gallery__stage.is-dragging {
+  cursor: grabbing;
+}
+
+@media (max-width: 639px) {
+  .ws-curved-gallery__stage {
+    height: 335px;
+  }
+}
+
+.ws-curved-gallery__perspective {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .ws-curved-gallery__perspective {
+    perspective: 1450px;
+    perspective-origin: 50% 50%;
+    transform-style: preserve-3d;
+  }
+}
+
+.ws-curved-gallery__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+@media (min-width: 768px) {
+  .ws-curved-gallery__card {
+    transform-style: preserve-3d;
+  }
+}
+
+.ws-curved-gallery__card-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  box-shadow: 0 22px 54px -20px rgba(32, 33, 31, 0.22);
+  border: 1px solid rgba(230, 229, 224, 0.75);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ws-curved-gallery__card-inner {
+    transition: transform 0.55s var(--ease-editorial), box-shadow 0.55s ease;
+  }
+  .ws-curved-gallery__card:hover .ws-curved-gallery__card-inner {
+    transform: scale(1.045);
+    box-shadow: 0 30px 68px -18px rgba(32, 33, 31, 0.3);
+  }
+}
+
+@media (max-width: 639px) {
+  .ws-curved-gallery__card-inner {
+    border-radius: 15px;
+    box-shadow: 0 14px 32px -16px rgba(32, 33, 31, 0.18);
+  }
+}
+
+.ws-curved-gallery__card-inner img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (min-width: 768px) {
+  .ws-curved-gallery__card-inner img {
+    width: 114%;
+    max-width: none;
+    left: -7%;
+    will-change: transform;
+  }
+}
+
+.ws-curved-gallery__foot {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .ws-curved-gallery__foot {
+    flex-direction: row;
+  }
+}
+
+.ws-curved-gallery__hint {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ws-curved-gallery__foot-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--text-primary);
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ws-curved-gallery__foot-cta:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}

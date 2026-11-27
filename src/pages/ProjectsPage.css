@@ -1,0 +1,195 @@
+.ws-page {
+  padding-top: var(--nav-height);
+}
+
+.ws-page-hero {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ws-page-hero__title {
+  margin-top: 1rem;
+  max-width: 16ch;
+}
+
+.ws-page-hero__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.ws-page-hero__lead {
+  margin-top: 1.25rem;
+  max-width: 52ch;
+}
+
+.ws-filter-bar {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.ws-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid var(--border-light);
+  background-color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.ws-filter-pill:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+.ws-filter-pill.is-active {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: #ffffff;
+}
+
+.ws-filter-pill__count {
+  font-size: 0.7rem;
+  opacity: 0.65;
+}
+
+.ws-portfolio-section {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background-color: var(--bg-primary);
+}
+
+.ws-editorial-portfolio {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (min-width: 768px) {
+  .ws-editorial-portfolio {
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(2.25rem, 4vw, 3.5rem);
+  }
+  .ws-case-tile--wide {
+    grid-column: span 2;
+  }
+}
+
+.ws-case-tile__link {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.ws-case-tile__media {
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 768px) {
+  .ws-case-tile--wide .ws-case-tile__media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.ws-case-tile__overlay {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.05rem;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s var(--ease-editorial);
+}
+
+.ws-case-tile__link:hover .ws-case-tile__overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ws-case-tile__info {
+  padding-top: 0.35rem;
+}
+
+.ws-case-tile__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.ws-case-tile__cat {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ws-case-tile__frames {
+  color: var(--text-muted);
+}
+
+.ws-case-tile__title {
+  margin-top: 0.85rem;
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.ws-case-tile__link:hover .ws-case-tile__title {
+  color: var(--accent);
+}
+
+.ws-case-tile__desc {
+  margin-top: 0.45rem;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.ws-portfolio-skeleton {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.ws-skeleton-card {
+  height: 360px;
+  background-color: var(--bg-secondary);
+}
+
+.ws-empty-state {
+  max-width: 640px;
+  padding-block: 3rem;
+}
+
+.ws-empty-state h2 {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.ws-empty-state__actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
