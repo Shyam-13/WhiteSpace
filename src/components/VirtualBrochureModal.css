@@ -512,29 +512,14 @@
 .ws-cover__brand {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
 }
 
-.ws-cover__brand-mark {
-  width: 30px;
-  height: 28px;
-}
-
-.ws-cover__brand-title {
+.ws-cover__logo-img {
   display: block;
-  font-size: clamp(0.75rem, 1.3vw, 0.92rem);
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  color: #ffffff;
-}
-
-.ws-cover__brand-sub {
-  display: block;
-  font-size: 0.54rem;
-  letter-spacing: 0.3em;
-  color: var(--accent);
-  text-transform: uppercase;
-  margin-top: 2px;
+  height: clamp(36px, 4.4vw, 52px);
+  width: auto;
+  aspect-ratio: 556 / 297;
+  object-fit: contain;
 }
 
 .ws-cover__issue {

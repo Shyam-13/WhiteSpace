@@ -68,7 +68,7 @@ export function Navbar({ brochureOpen = false, onOpenBrochure }: NavbarProps) {
               <path d="M27 12.5V28" stroke="#20211F" strokeWidth="1" strokeOpacity="0.65" />
             </svg>
             <div className="ws-nav__brand-text">
-              <span className="ws-nav__brand-name">W H I T E &nbsp;S P Λ C E</span>
+              <span className="ws-nav__brand-name">W H I T E S P Λ C E</span>
               <span className="ws-nav__brand-sub">{COMPANY_INFO.tagline}</span>
             </div>
           </Link>

@@ -1,273 +1,653 @@
-.ws-about-story {
-  padding-block: clamp(4rem, 8vw, 6.5rem);
+/* ==========================================================================
+   WHITE SPACE — About Us Page (Editorial Architectural Redesign)
+   Sections: Hero · Story · Philosophy · Approach Timeline · Difference · Closing
+   ========================================================================== */
+
+.ws-about-page {
   background-color: var(--bg-primary);
+  overflow-x: clip;
 }
 
-.ws-about-story__head {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  align-items: end;
-  padding-bottom: clamp(2rem, 4vw, 3rem);
-  border-bottom: 1px solid var(--border-light);
+/* ---------- SECTION 1: Hero ---------- */
+.ws-about-hero {
+  position: relative;
+  min-height: 70svh;
+  min-height: clamp(460px, 76svh, 760px);
+  display: flex;
+  align-items: flex-end;
+  background-color: #181917;
+  color: #ffffff;
+  overflow: hidden;
 }
 
-@media (min-width: 960px) {
-  .ws-about-story__head {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 4rem;
+.ws-about-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ws-about-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+@media (max-width: 767px) {
+  .ws-about-hero__img {
+    object-position: 60% center;
   }
 }
 
-.ws-about-story__subhead {
-  margin-top: 0.9rem;
-  max-width: 24ch;
+.ws-about-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(20, 21, 19, 0.28) 0%, rgba(20, 21, 19, 0.22) 38%, rgba(20, 21, 19, 0.78) 100%),
+    linear-gradient(90deg, rgba(20, 21, 19, 0.56) 0%, rgba(20, 21, 19, 0.14) 64%, rgba(20, 21, 19, 0.18) 100%);
 }
 
-.ws-about-story__stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(0.65rem, 2.5vw, 1.25rem);
+.ws-about-hero__inner {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(2.5rem, 6vw, 4.75rem);
 }
 
-.ws-about-story__stat-num {
-  display: block;
-  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
-  color: var(--text-primary);
-}
-
-.ws-about-story__stat-label {
-  display: block;
-  margin-top: 0.25rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+/* H1 styled as crisp editorial kicker visually paired with display-xl H2 */
+.ws-about-hero__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: #e4cca8;
+  margin: 0;
+}
+
+.ws-about-hero__label::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background-color: #e4cca8;
+  flex-shrink: 0;
+}
+
+.ws-about-hero__title {
+  margin-top: 1rem;
+  max-width: 16ch;
+  color: #ffffff;
+}
+
+.ws-about-hero__title em {
+  font-style: italic;
+  color: #e4cca8;
+}
+
+.ws-about-hero__lead {
+  margin-top: 1.25rem;
+  max-width: 54ch;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.68;
+  color: rgba(247, 247, 245, 0.9);
+}
+
+/* ---------- SECTION 2: Our Story ---------- */
+.ws-about-story {
+  padding-block: clamp(4.25rem, 8.5vw, 7.25rem);
+  background-color: var(--bg-primary);
 }
 
 .ws-about-story__grid {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
+  gap: clamp(2.5rem, 5vw, 4.75rem);
   align-items: start;
 }
 
 @media (min-width: 960px) {
   .ws-about-story__grid {
-    grid-template-columns: 1.25fr 0.9fr;
-    gap: 3.5rem;
+    grid-template-columns: 1.05fr 0.95fr;
   }
 }
 
-.ws-about-story__media {
-  aspect-ratio: 4 / 3;
+.ws-about-story__heading {
+  margin-top: 0.9rem;
+  margin-bottom: 1.75rem;
+  max-width: 17ch;
 }
 
-.ws-about-story__p + .ws-about-story__p {
-  margin-top: 1rem;
+.ws-about-story__heading em {
+  font-style: italic;
+  color: var(--accent-hover);
 }
 
-.ws-about-story__detail-img {
-  margin-top: 1.75rem;
-  aspect-ratio: 16 / 10;
+.ws-about-story__prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  max-width: 60ch;
 }
 
-.ws-about-story__cta {
-  margin-top: 2rem;
+.ws-about-story__prose p {
+  font-size: var(--fs-body);
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.ws-about-story__links {
+  margin-top: 2.15rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  align-items: center;
+  gap: 1.1rem 1.85rem;
 }
 
-/* About the Founder Section */
-.ws-founder {
-  padding-block: clamp(4.5rem, 8.5vw, 7rem);
+.ws-about-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  color: var(--text-primary);
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--accent);
+  transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.ws-about-inline-link:hover {
+  color: var(--accent-hover);
+  gap: 0.65rem;
+}
+
+.ws-about-story__visual {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-secondary);
+}
+
+.ws-about-story__frame {
+  aspect-ratio: 4 / 3.45;
+}
+
+.ws-about-milestones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--border-light);
+}
+
+.ws-about-milestone {
+  padding: clamp(1.1rem, 2.5vw, 1.65rem) clamp(1rem, 2.5vw, 1.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.ws-about-milestone:first-child {
+  border-right: 1px solid var(--border-light);
+}
+
+.ws-about-milestone__value {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.ws-about-milestone__label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+@media (max-width: 380px) {
+  .ws-about-milestones {
+    grid-template-columns: 1fr;
+  }
+  .ws-about-milestone:first-child {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+  }
+}
+
+/* ---------- SECTION 3: Our Philosophy ---------- */
+.ws-about-philosophy {
+  padding-block: clamp(4.25rem, 8.5vw, 7.25rem);
   background-color: var(--bg-secondary);
   border-top: 1px solid var(--border-light);
 }
 
-.ws-founder__grid {
+.ws-about-philosophy__head {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.75rem;
-  align-items: center;
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: start;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 @media (min-width: 960px) {
-  .ws-founder__grid {
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 4.5rem;
+  .ws-about-philosophy__head {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-.ws-founder__visual {
+.ws-about-philosophy__heading {
+  margin-top: 0.9rem;
+  max-width: 17ch;
+}
+
+.ws-about-philosophy__heading em {
+  font-style: italic;
+  color: var(--accent-hover);
+}
+
+.ws-about-philosophy__prose {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--border-light);
+  gap: 1rem;
+  max-width: 60ch;
+}
+
+.ws-about-philosophy__prose p {
+  font-size: var(--fs-body);
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.ws-about-philosophy__gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 3.5vw, 2.5rem);
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .ws-about-philosophy__gallery {
+    grid-template-columns: 1.32fr 0.88fr;
+    gap: clamp(2rem, 3.5vw, 3rem);
+  }
+}
+
+.ws-about-philosophy__figure {
+  margin: 0;
   background-color: #ffffff;
+  border: 1px solid var(--border-light);
 }
 
-.ws-founder__frame {
-  aspect-ratio: 4 / 3.8;
+.ws-about-philosophy__img-wrap {
+  aspect-ratio: 4 / 3;
 }
 
-.ws-founder__frame img {
-  object-position: center top;
+@media (min-width: 820px) {
+  .ws-about-philosophy__figure--wide .ws-about-philosophy__img-wrap {
+    aspect-ratio: 16 / 10.5;
+  }
+  .ws-about-philosophy__figure:not(.ws-about-philosophy__figure--wide) .ws-about-philosophy__img-wrap {
+    aspect-ratio: 4 / 3.9;
+  }
 }
 
-.ws-founder__badge {
-  padding: 1.25rem 1.5rem;
+.ws-about-philosophy__caption {
+  padding: 1rem 1.25rem;
   border-top: 1px solid var(--border-light);
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
 }
 
-.ws-founder__badge strong {
-  font-size: 1.45rem;
-  font-weight: 500;
+.ws-about-philosophy__caption span:first-child {
+  font-size: var(--fs-small);
+  font-weight: 600;
   color: var(--text-primary);
 }
 
-.ws-founder__badge span {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.ws-founder__title {
-  margin-top: 0.9rem;
-  margin-bottom: 1.5rem;
-}
-
-.ws-founder__quote {
-  margin: 0 0 1.5rem;
-  padding-left: 1.25rem;
-  border-left: 2px solid var(--accent);
-  font-size: clamp(1.18rem, 1.8vw, 1.5rem);
-  font-style: italic;
-  line-height: 1.45;
-  color: var(--text-primary);
-}
-
-.ws-founder__p + .ws-founder__p {
-  margin-top: 1rem;
-}
-
-.ws-founder__specs {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border-light);
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-@media (min-width: 640px) {
-  .ws-founder__specs {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.ws-founder__spec-label {
-  display: block;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+.ws-about-philosophy__caption span:last-child {
+  font-size: var(--fs-small);
   color: var(--text-muted);
-  margin-bottom: 0.3rem;
 }
 
-.ws-founder__spec-val {
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-/* Why Choose WHITE SPACE */
-.ws-about-trust {
-  padding-block: clamp(4rem, 8vw, 6.5rem);
+/* ---------- SECTION 4: Design Meets Execution (Timeline) ---------- */
+.ws-about-approach {
+  padding-block: clamp(4.25rem, 8.5vw, 7.25rem);
   background-color: var(--bg-primary);
   border-top: 1px solid var(--border-light);
 }
 
-.ws-about-trust__grid {
+.ws-about-approach__top {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3rem;
-  align-items: center;
+  gap: clamp(1.75rem, 4vw, 4rem);
+  align-items: start;
+  margin-bottom: clamp(2.75rem, 5.5vw, 4.5rem);
 }
 
-@media (min-width: 1024px) {
-  .ws-about-trust__grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 4.5rem;
+@media (min-width: 960px) {
+  .ws-about-approach__top {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-.ws-about-trust__title {
+.ws-about-approach__heading {
   margin-top: 0.9rem;
-  margin-bottom: 1rem;
+  max-width: 17ch;
 }
 
-.ws-about-trust__lead {
-  margin-bottom: 2.25rem;
+.ws-about-approach__heading em {
+  font-style: italic;
+  color: var(--accent-hover);
 }
 
-.ws-about-trust__list {
+.ws-about-approach__copy-col {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--border-light);
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 60ch;
 }
 
-.ws-about-trust__item {
+.ws-about-approach__copy-col p {
+  font-size: var(--fs-body);
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+/* Mobile Vertical Timeline -> Desktop Horizontal Process */
+.ws-about-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.ws-about-stage {
   display: grid;
-  grid-template-columns: 36px 1fr;
-  gap: 1.25rem;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--border-light);
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 1.15rem;
 }
 
-.ws-about-trust__num {
-  font-size: 0.76rem;
+.ws-about-stage__track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ws-about-stage__node {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background-color: #ffffff;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--accent);
-  padding-top: 0.35rem;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.ws-about-trust__item h3 {
-  font-size: 1.4rem;
+.ws-about-stage:hover .ws-about-stage__node {
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: #ffffff;
+}
+
+.ws-about-stage__line {
+  width: 1px;
+  flex: 1 1 auto;
+  min-height: 24px;
+  background-color: var(--border-light);
+}
+
+.ws-about-stage:last-child .ws-about-stage__line {
+  display: none;
+}
+
+.ws-about-stage__body {
+  padding-bottom: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+.ws-about-stage:last-child .ws-about-stage__body {
+  padding-bottom: 0;
+}
+
+.ws-about-stage__title {
+  font-size: var(--fs-h3);
+  color: var(--text-primary);
   margin-bottom: 0.45rem;
 }
 
-.ws-about-trust__item p {
+.ws-about-stage__desc {
+  font-size: var(--fs-small);
+  line-height: 1.65;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  max-width: 44ch;
 }
 
-.ws-about-trust__canvas-card {
+@media (min-width: 960px) {
+  .ws-about-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .ws-about-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 1.35rem;
+  }
+
+  .ws-about-stage__track {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .ws-about-stage__line {
+    width: auto;
+    height: 1px;
+    min-height: 0;
+    margin-left: 0.75rem;
+    flex: 1 1 auto;
+  }
+
+  .ws-about-stage__body {
+    padding-bottom: 0;
+    padding-right: 0.5rem;
+  }
+}
+
+/* ---------- SECTION 5: What Makes Us Different ---------- */
+.ws-about-diff {
+  padding-block: clamp(4.25rem, 8.5vw, 7.25rem);
   background-color: var(--bg-secondary);
-  border: 1px solid var(--border-light);
-}
-
-.ws-about-trust__photo {
-  aspect-ratio: 4 / 4.5;
-}
-
-.ws-about-trust__caption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.9rem 1.25rem;
   border-top: 1px solid var(--border-light);
-  font-size: 0.72rem;
+}
+
+.ws-about-diff__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+@media (min-width: 768px) {
+  .ws-about-diff__head {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.ws-about-diff__heading {
+  margin-top: 0.9rem;
+  max-width: 18ch;
+}
+
+.ws-about-diff__heading em {
+  font-style: italic;
+  color: var(--accent-hover);
+}
+
+.ws-about-diff__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--border-light);
+}
+
+@media (min-width: 640px) {
+  .ws-about-diff__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .ws-about-diff__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.ws-about-diff__card {
+  padding: clamp(1.75rem, 3vw, 2.35rem) 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+@media (min-width: 640px) {
+  .ws-about-diff__card {
+    padding: clamp(1.75rem, 3vw, 2.35rem) clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .ws-about-diff__card:nth-child(odd) {
+    padding-left: 0;
+    border-right: 1px solid var(--border-light);
+  }
+  .ws-about-diff__card:nth-child(even) {
+    padding-right: 0;
+  }
+}
+
+@media (min-width: 1120px) {
+  .ws-about-diff__card,
+  .ws-about-diff__card:nth-child(odd),
+  .ws-about-diff__card:nth-child(even) {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--border-light);
+  }
+  .ws-about-diff__card:first-child {
+    padding-left: 0;
+  }
+  .ws-about-diff__card:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+.ws-about-diff__num {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 600;
   letter-spacing: 0.14em;
+  color: var(--accent-hover);
+  margin-bottom: 1.05rem;
+}
+
+.ws-about-diff__title {
+  font-size: var(--fs-h3);
+  color: var(--text-primary);
+  margin-bottom: 0.7rem;
+}
+
+.ws-about-diff__desc {
+  font-size: var(--fs-small);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ---------- SECTION 6: Closing Statement ---------- */
+.ws-about-closing {
+  position: relative;
+  min-height: clamp(420px, 60svh, 620px);
+  display: flex;
+  align-items: center;
+  background-color: #181917;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.ws-about-closing__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ws-about-closing__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+@media (max-width: 767px) {
+  .ws-about-closing__media img {
+    object-position: 60% center;
+  }
+}
+
+.ws-about-closing__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(20, 21, 19, 0.56) 0%, rgba(20, 21, 19, 0.72) 100%),
+    linear-gradient(90deg, rgba(20, 21, 19, 0.76) 0%, rgba(20, 21, 19, 0.45) 60%, rgba(20, 21, 19, 0.35) 100%);
+}
+
+.ws-about-closing__inner {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+
+.ws-about-closing__eyebrow {
+  color: #e4cca8;
+}
+
+.ws-about-closing__eyebrow::before {
+  background-color: #e4cca8;
+}
+
+.ws-about-closing__heading {
+  margin-top: 1rem;
+  max-width: 18ch;
+  color: #ffffff;
+}
+
+.ws-about-closing__heading em {
+  font-style: italic;
+  color: #e4cca8;
+}
+
+.ws-about-closing__lead {
+  margin-top: 1.15rem;
+  max-width: 54ch;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.68;
+  color: rgba(247, 247, 245, 0.9);
+}
+
+.ws-about-closing__cta {
+  margin-top: 2rem;
+}
+
+.ws-about-closing__cta .btn-editorial--light {
   text-transform: uppercase;
-  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
 }

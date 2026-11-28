@@ -1,0 +1,378 @@
+/* ==========================================================================
+   WHITE SPACE — Mobile Editorial Architectural Portfolio Showcase (< 768px)
+   Desktop (>= 768px) stays cleanly hidden so original grid remains intact.
+   ========================================================================== */
+
+.ws-mob-folio {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .ws-mob-folio {
+    display: none;
+  }
+}
+
+/* Subtle first-interaction hint */
+.ws-mob-folio__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: clamp(1.25rem, 4vw, 2rem);
+  margin-bottom: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.ws-mob-folio__hint svg {
+  color: var(--accent-hover);
+  animation: wsSwipeNudge 1.8s ease-in-out infinite;
+}
+
+.ws-mob-folio__hint.is-hidden {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+
+@keyframes wsSwipeNudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+/* Horizontal CSS Scroll-Snap Track */
+.ws-mob-folio__track {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(0.75rem, 3vw, 1.15rem);
+  padding-inline: clamp(1.25rem, 4vw, 2rem) clamp(2rem, 11vw, 5.5rem);
+  scroll-padding-inline: clamp(1.25rem, 4vw, 2rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ws-mob-folio__track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Main project occupies ~85% of viewport leaving next card peeking cleanly */
+.ws-mob-folio__slide {
+  flex: 0 0 calc(100% - clamp(2.15rem, 9vw, 4.75rem));
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-width: 0;
+}
+
+.ws-mob-folio__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  aspect-ratio: 3 / 3.95;
+  min-height: 56svh;
+  max-height: 74svh;
+  overflow: hidden;
+  background-color: #181917;
+  box-shadow: 0 22px 46px -22px rgba(24, 25, 23, 0.38);
+  text-decoration: none;
+}
+
+.ws-mob-folio__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ws-mob-folio__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.045);
+  transition: transform 0.75s var(--ease-editorial);
+}
+
+.ws-mob-folio__slide.is-active .ws-mob-folio__img {
+  transform: scale(1);
+}
+
+/* Gradient scrim leaves center & top architectural space luminous while ensuring crisp readable typography */
+.ws-mob-folio__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(20, 21, 19, 0.36) 0%, rgba(20, 21, 19, 0) 26%),
+    linear-gradient(180deg, rgba(20, 21, 19, 0) 48%, rgba(20, 21, 19, 0.56) 76%, rgba(20, 21, 19, 0.9) 100%);
+  pointer-events: none;
+}
+
+/* Top card strip: Category & Counter */
+.ws-mob-folio__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: clamp(0.9rem, 3.2vw, 1.35rem);
+}
+
+.ws-mob-folio__category {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.78rem;
+  background-color: rgba(255, 255, 255, 0.93);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ws-mob-folio__index {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Bottom card overlay: Spec, Cormorant Garamond Title, Minimal View Link */
+.ws-mob-folio__bottom {
+  position: relative;
+  z-index: 2;
+  padding: clamp(1rem, 3.8vw, 1.55rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  opacity: 0.74;
+  transform: translateY(8px);
+  transition:
+    opacity 0.55s var(--ease-editorial),
+    transform 0.55s var(--ease-editorial);
+}
+
+.ws-mob-folio__slide.is-active .ws-mob-folio__bottom {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ws-mob-folio__spec {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 400;
+  color: #e0dad0;
+  line-height: 1.35;
+}
+
+.ws-mob-folio__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6.4vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.ws-mob-folio__cta-line {
+  margin-top: 0.55rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ws-mob-folio__view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.ws-mob-folio__view-link svg {
+  color: #e4cca8;
+}
+
+.ws-mob-folio__frames {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: rgba(247, 247, 245, 0.8);
+}
+
+/* ---------- Progress Bar & Next Project Peek ---------- */
+.ws-mob-folio__footer {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.ws-mob-folio__progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ws-mob-folio__counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ws-mob-folio__counter strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ws-mob-folio__counter span {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.ws-mob-folio__progress-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 2px;
+  background-color: var(--border-light);
+  overflow: hidden;
+}
+
+.ws-mob-folio__progress-fill {
+  height: 100%;
+  background-color: var(--accent);
+  transition: width 0.4s var(--ease-editorial);
+}
+
+.ws-mob-folio__arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.ws-mob-folio__arrow-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-light);
+  background-color: #ffffff;
+  color: var(--text-primary);
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.ws-mob-folio__arrow-btn:hover:not(:disabled) {
+  border-color: var(--text-primary);
+  background-color: var(--text-primary);
+  color: #ffffff;
+}
+
+.ws-mob-folio__arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ws-mob-folio__next-peek {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-secondary);
+  text-align: left;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.ws-mob-folio__next-peek:hover {
+  border-color: var(--accent);
+  background-color: #ffffff;
+}
+
+.ws-mob-folio__next-label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.ws-mob-folio__next-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ws-mob-folio__next-title svg {
+  color: var(--accent-hover);
+  flex-shrink: 0;
+}
+
+@media (max-width: 360px) {
+  .ws-mob-folio__title {
+    font-size: 1.55rem;
+  }
+  .ws-mob-folio__card {
+    aspect-ratio: 3 / 3.85;
+  }
+  .ws-mob-folio__next-peek {
+    padding: 0.75rem 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-mob-folio__hint svg,
+  .ws-mob-folio__img,
+  .ws-mob-folio__bottom,
+  .ws-mob-folio__progress-fill {
+    animation: none;
+    transition: none;
+  }
+  .ws-mob-folio__img {
+    transform: none;
+  }
+  .ws-mob-folio__bottom {
+    opacity: 1;
+    transform: none;
+  }
+}

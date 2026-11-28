@@ -167,7 +167,7 @@ export function ProjectsPage() {
                               {project.gallery.length} Photographs
                             </span>
                           </div>
-                          <h2 className="ws-case-tile__title font-display">{project.displayTitle}</h2>
+                          <h2 className="ws-case-tile__title">{project.displayTitle}</h2>
                           <p className="ws-case-tile__desc">
                             {project.propertyType} — {project.description}
                           </p>

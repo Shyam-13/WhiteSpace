@@ -37,10 +37,9 @@
   padding: 0.7rem 1.25rem;
   border: 1px solid var(--border-light);
   background-color: #ffffff;
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  font-weight: 500;
   color: var(--text-secondary);
   transition:
     background-color 0.3s ease,
@@ -111,10 +110,8 @@
   padding: 0.6rem 1.05rem;
   background-color: rgba(255, 255, 255, 0.94);
   color: var(--text-primary);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--fs-ui);
+  font-weight: 500;
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.35s ease, transform 0.35s var(--ease-editorial);
@@ -135,14 +132,12 @@
   align-items: center;
   padding-bottom: 0.55rem;
   border-bottom: 1px solid var(--border-light);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--fs-small);
 }
 
 .ws-case-tile__cat {
-  color: var(--accent);
-  font-weight: 600;
+  color: var(--accent-hover);
+  font-weight: 500;
 }
 
 .ws-case-tile__frames {
@@ -151,18 +146,23 @@
 
 .ws-case-tile__title {
   margin-top: 0.85rem;
-  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  font-family: var(--font-sans);
+  font-size: var(--fs-h4);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   transition: color 0.3s ease;
 }
 
 .ws-case-tile__link:hover .ws-case-tile__title {
-  color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .ws-case-tile__desc {
-  margin-top: 0.45rem;
-  font-size: 0.94rem;
+  margin-top: 0.4rem;
+  font-size: var(--fs-small);
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 

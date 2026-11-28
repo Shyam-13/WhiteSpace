@@ -4,21 +4,32 @@
   --bg-dark: #181917;
   --bg-dark-elevated: #222320;
 
-  --text-primary: #20211f;
-  --text-secondary: #5e5f5a;
-  --text-muted: #8a8b84;
+  --text-primary: #1c1d1b;
+  --text-secondary: #484944;
+  --text-muted: #666761;
   --text-on-dark: #f7f7f5;
-  --text-on-dark-muted: #b3b2ab;
+  --text-on-dark-muted: #c4c2ba;
 
   --accent: #a88b63;
-  --accent-hover: #8f734c;
+  --accent-hover: #8a6e47;
   --accent-soft: rgba(168, 139, 99, 0.14);
 
   --border-light: #e6e5e0;
   --border-dark: rgba(255, 255, 255, 0.12);
 
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Global Luxury Architectural Font Pair */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Fluid Type Scale (Desktop 1280-1440px <-> Mobile 320-430px) */
+  --fs-h1: clamp(2.375rem, 1.35rem + 3.85vw, 5.15rem);
+  --fs-h2: clamp(2rem, 1.45rem + 2.2vw, 3.65rem);
+  --fs-h3: clamp(1.4375rem, 1.2rem + 0.9vw, 2.2rem);
+  --fs-h4: clamp(1.1875rem, 1.1rem + 0.35vw, 1.5rem);
+  --fs-body: clamp(1.02rem, 0.98rem + 0.18vw, 1.16rem);
+  --fs-small: clamp(0.88rem, 0.85rem + 0.12vw, 1rem);
+  --fs-ui: clamp(0.875rem, 0.85rem + 0.1vw, 0.95rem);
+  --fs-label: clamp(0.76rem, 0.73rem + 0.08vw, 0.825rem);
 
   --nav-height: 82px;
   --container-max: 1360px;

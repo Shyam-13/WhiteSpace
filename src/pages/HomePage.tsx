@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowRight, ArrowUpRight, Box, ChevronDown, ExternalLink } from 'lucide-react';
-import { ABOUT_CONTENT, COMPANY_INFO, SERVICES } from '../data/siteData';
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ABOUT_CONTENT, SERVICES } from '../data/siteData';
 import { ProjectRecord, loadPortfolioData } from '../data/portfolio';
 import { HeroCinematic } from '../components/HeroCinematic';
 import { CircularPerspectives } from '../components/CircularPerspectives';
 import { ClientVoicesGallery } from '../components/ClientVoicesGallery';
-import { DesignPreviewModal } from '../components/DesignPreviewModal';
+import { MobilePortfolioShowcase } from '../components/MobilePortfolioShowcase';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import './HomePage.css';
 
@@ -30,7 +30,6 @@ export function HomePage({ ready = true }: HomePageProps) {
   const [projects, setProjects] = useState<ProjectRecord[]>([]);
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [mobileAccordionIdx, setMobileAccordionIdx] = useState<number | null>(0);
-  const [previewOpen, setPreviewOpen] = useState(false);
 
   useEffect(() => {
     loadPortfolioData()
@@ -260,7 +259,7 @@ export function HomePage({ ready = true }: HomePageProps) {
                 </div>
                 <div className="ws-project-card__meta">
                   <div>
-                    <h3 className="ws-project-card__title font-display">{project.displayTitle}</h3>
+                    <h3 className="ws-project-card__title">{project.displayTitle}</h3>
                     <p className="ws-project-card__sub">{project.propertyType}</p>
                   </div>
                   <span className="ws-project-card__count">
@@ -271,6 +270,9 @@ export function HomePage({ ready = true }: HomePageProps) {
             ))}
           </div>
         </div>
+
+        {/* Dedicated Immersive Horizontal Mobile Showcase (< 768px) */}
+        <MobilePortfolioShowcase projects={featuredProjects} />
       </section>
 
       {/* 4. Curated Perspectives — Panoramic Curved Architectural Image Gallery */}
@@ -467,66 +469,8 @@ export function HomePage({ ready = true }: HomePageProps) {
         </div>
       </section>
 
-      {/* 7. Responsive Interactive 3D Walkthrough Section */}
-      <section className="ws-live-preview">
-        <div className="container">
-          <div className="ws-live-preview__grid js-reveal-up">
-            <div className="ws-live-preview__copy">
-              <span className="eyebrow">Interactive 3D Walkthrough</span>
-              <h2 className="display-lg">Experience Our Design Work Live</h2>
-              <p className="lead-copy">
-                Explore spatial proportions, lighting, and interior finishes interactively before site execution begins—optimized for both desktop viewing and mobile touchscreens.
-              </p>
-
-              <div className="ws-live-preview__cta-row">
-                <button
-                  type="button"
-                  onClick={() => setPreviewOpen(true)}
-                  className="btn-editorial btn-editorial--solid"
-                  data-cursor="OPEN 3D"
-                >
-                  <Box size={16} strokeWidth={1.6} />
-                  <span>Launch 3D Walkthrough</span>
-                </button>
-                <a
-                  href={COMPANY_INFO.artboxxPreviewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ws-live-preview__ext-link"
-                >
-                  <span>Open Full Screen</span>
-                  <ExternalLink size={14} strokeWidth={1.6} />
-                </a>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setPreviewOpen(true)}
-              className="ws-live-preview__stage image-frame"
-              data-cursor="OPEN 3D"
-              aria-label="Open interactive 3D walkthrough viewer"
-            >
-              <img
-                src="/img/properties/7/2.webp"
-                alt="Interactive 3D architectural interior walkthrough preview"
-                loading="lazy"
-              />
-              <div className="ws-live-preview__overlay">
-                <span className="ws-live-preview__pill">
-                  <Box size={15} strokeWidth={1.6} />
-                  <span>Tap to Enter 3D Space</span>
-                </span>
-              </div>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Client Voices — Curved Review Gallery + All Reviews Popup */}
+      {/* 7. Client Voices — Curved Review Gallery + All Reviews Popup */}
       <ClientVoicesGallery />
-
-      <DesignPreviewModal open={previewOpen} onClose={() => setPreviewOpen(false)} />
     </div>
   );
 }

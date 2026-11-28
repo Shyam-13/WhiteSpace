@@ -1,71 +1,706 @@
-.ws-gallery-grid-wrap {
-  padding-block: clamp(3.5rem, 7vw, 6rem);
+/* ==========================================================================
+   GALLERY PAGE — Pure Image-Only Architectural Exhibition
+   Zero text, 5 distinct compositions, unique non-overlapping photography
+   ========================================================================== */
+
+.ws-gal-page {
+  background-color: var(--bg-primary);
+  overflow-x: clip;
+}
+
+/* Aspect ratios paired accurately to source image pixel dimensions */
+.ws-ratio-wide {
+  aspect-ratio: 16 / 9;
+}
+
+.ws-ratio-cinema {
+  aspect-ratio: 3 / 2;
+}
+
+.ws-ratio-landscape {
+  aspect-ratio: 4 / 3;
+}
+
+.ws-ratio-square {
+  aspect-ratio: 1 / 1;
+}
+
+.ws-ratio-portrait {
+  aspect-ratio: 3 / 4;
+}
+
+/* ==========================================================================
+   SECTION 01 — Homepage-Style Curated Exhibition (30 Images)
+   Mirrors CircularPerspectives / Selected Portfolio clean card surfaces
+   ========================================================================== */
+.ws-gal-sec1 {
+  padding-top: calc(var(--nav-height) + clamp(2rem, 4.5vw, 4rem));
+  padding-bottom: clamp(4rem, 7vw, 6.5rem);
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ws-hp-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: clamp(1rem, 2.2vw, 1.85rem);
+  align-items: center;
+}
+
+.ws-hp-tile {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(230, 229, 224, 0.85);
+  background-color: var(--bg-secondary);
+  box-shadow: 0 18px 42px -22px rgba(32, 33, 31, 0.2);
+  cursor: pointer;
+}
+
+.ws-hp-tile--wide {
+  grid-column: span 6;
+}
+
+.ws-hp-tile--std {
+  grid-column: span 4;
+}
+
+.ws-hp-tile--sq {
+  grid-column: span 4;
+}
+
+.ws-hp-tile:nth-child(5n + 2) {
+  grid-column: span 5;
+}
+
+.ws-hp-tile:nth-child(5n + 3) {
+  grid-column: span 3;
+}
+
+.ws-hp-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.85s var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ws-hp-tile {
+    transition: transform 0.55s var(--ease-editorial), box-shadow 0.55s ease;
+  }
+  .ws-hp-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 58px -20px rgba(32, 33, 31, 0.28);
+  }
+  .ws-hp-tile:hover img {
+    transform: scale(1.045);
+  }
+}
+
+/* ==========================================================================
+   SECTION 02 — Interactive Image-Changing Collection (6 Slots × 3 Cycles)
+   ========================================================================== */
+.ws-gal-interactive {
+  padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.ws-int-board {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+.ws-int-slot {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid var(--border-light);
+  background-color: #ebeae4;
+  cursor: pointer;
+  box-shadow: 0 18px 40px -22px rgba(24, 25, 23, 0.16);
+  transition: transform 0.4s var(--ease-editorial), border-color 0.35s ease, box-shadow 0.45s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ws-int-slot:hover,
+.ws-int-slot:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 26px 54px -20px rgba(24, 25, 23, 0.26);
+}
+
+.ws-int-slot:active {
+  transform: scale(0.985);
+}
+
+.ws-int-slot__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.ws-int-slot--hero {
+  grid-column: 1 / 8;
+  grid-row: 1;
+}
+
+.ws-int-slot--sq-top {
+  grid-column: 9 / 13;
+  grid-row: 1;
+  margin-top: clamp(2rem, 5vw, 4.5rem);
+}
+
+.ws-int-slot--wide-mid {
+  grid-column: 4 / 12;
+  grid-row: 2;
+  margin-top: clamp(-1rem, -2vw, -2.5rem);
+  z-index: 2;
+}
+
+.ws-int-slot--cin-left {
+  grid-column: 1 / 6;
+  grid-row: 3;
+}
+
+.ws-int-slot--land-bot {
+  grid-column: 6 / 10;
+  grid-row: 3;
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.ws-int-slot--sq-bot {
+  grid-column: 10 / 13;
+  grid-row: 3;
+}
+
+/* ==========================================================================
+   SECTION 03 — Creative Asymmetric Masonry Collection (14 Images)
+   ========================================================================== */
+.ws-gal-masonry {
+  padding-block: clamp(5rem, 9vw, 8.5rem);
   background-color: var(--bg-primary);
 }
 
-.ws-gallery-grid {
+.ws-m3-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.2vw, 3rem);
+  align-items: start;
 }
 
-@media (min-width: 640px) {
-  .ws-gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .ws-gallery-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.75rem;
-  }
-}
-
-.ws-gallery-tile {
+.ws-m3-tile {
+  position: relative;
   width: 100%;
   padding: 0;
-  aspect-ratio: 4 / 3;
-}
-
-.ws-gallery-tile__caption {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  padding: 1rem 1.15rem;
-  background: linear-gradient(180deg, transparent 0%, rgba(24, 25, 23, 0.78) 100%);
-  color: #ffffff;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 0.76rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-.ws-gallery-tile:hover .ws-gallery-tile__caption {
-  opacity: 1;
-}
-
-.ws-gallery-skeleton {
-  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-xs);
   background-color: var(--bg-secondary);
+  cursor: pointer;
 }
 
-.ws-gallery-more {
-  margin-top: 3.5rem;
+.ws-m3-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.9s var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ws-m3-tile:hover img {
+    transform: scale(1.055);
+  }
+}
+
+.ws-m3-tile--p1 { grid-column: 1 / 5; grid-row: 1; }
+.ws-m3-tile--w1 { grid-column: 6 / 13; grid-row: 1; margin-top: clamp(2rem, 5vw, 4.5rem); }
+.ws-m3-tile--s1 { grid-column: 2 / 6; grid-row: 2; }
+.ws-m3-tile--l1 { grid-column: 7 / 12; grid-row: 2; margin-top: clamp(1rem, 3vw, 2.5rem); }
+.ws-m3-tile--p2 { grid-column: 8 / 13; grid-row: 3; }
+.ws-m3-tile--c1 { grid-column: 1 / 7; grid-row: 3; margin-top: clamp(2rem, 5vw, 4rem); }
+.ws-m3-tile--s2 { grid-column: 3 / 7; grid-row: 4; }
+.ws-m3-tile--p3 { grid-column: 8 / 12; grid-row: 4; margin-top: clamp(1.25rem, 3vw, 3rem); }
+.ws-m3-tile--w2 { grid-column: 1 / 8; grid-row: 5; }
+.ws-m3-tile--s3 { grid-column: 9 / 13; grid-row: 5; margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+.ws-m3-tile--l2 { grid-column: 2 / 7; grid-row: 6; }
+.ws-m3-tile--s4 { grid-column: 8 / 12; grid-row: 6; margin-top: clamp(1rem, 2.5vw, 2.5rem); }
+.ws-m3-tile--c2 { grid-column: 1 / 6; grid-row: 7; }
+.ws-m3-tile--w3 { grid-column: 7 / 13; grid-row: 7; margin-top: clamp(1.5rem, 3.5vw, 3rem); }
+
+/* ==========================================================================
+   SECTION 04 — Full-Width Cinematic Collection (6 Large Panels)
+   ========================================================================== */
+.ws-gal-cinema {
+  padding-block: clamp(4.5rem, 8.5vw, 8rem);
+  background-color: var(--bg-dark);
+}
+
+.ws-cin-stack {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: clamp(3rem, 6.5vw, 6rem);
 }
 
-.ws-gallery-lb-link {
+.ws-cin-panel {
+  width: 100%;
+}
+
+.ws-cin-panel--full {
+  padding-inline: 0;
+}
+
+.ws-cin-panel--inset-left {
+  padding-inline: var(--gutter);
+  padding-right: clamp(var(--gutter), 14vw, 15rem);
+}
+
+.ws-cin-panel--inset-right {
+  padding-inline: var(--gutter);
+  padding-left: clamp(var(--gutter), 14vw, 15rem);
+}
+
+.ws-cin-panel--framed {
+  max-width: min(1240px, 92vw);
+  margin-inline: auto;
+}
+
+.ws-cin-panel__mask {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: 86vh;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background-color: #10110f;
+  cursor: pointer;
+}
+
+.ws-cin-panel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   SECTION 05 — Layered / Overlapping Image Collection (8 Images)
+   ========================================================================== */
+.ws-gal-overlap {
+  padding-block: clamp(5rem, 9vw, 8.5rem);
+  background-color: var(--bg-primary);
+}
+
+.ws-ov-cluster {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: start;
+  position: relative;
+}
+
+.ws-ov-cluster + .ws-ov-cluster {
+  margin-top: clamp(5rem, 10vw, 9rem);
+}
+
+.ws-ov-plate {
+  margin: 0;
+  position: relative;
+}
+
+.ws-ov-plate__btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  box-shadow: 0 24px 56px rgba(18, 19, 17, 0.14);
+  background-color: var(--bg-secondary);
+  cursor: pointer;
+}
+
+.ws-ov-plate__btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.85s var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ws-ov-plate:hover {
+    z-index: 6;
+  }
+  .ws-ov-plate:hover .ws-ov-plate__btn img {
+    transform: scale(1.045);
+  }
+}
+
+/* Cluster A layering */
+.ws-ov-plate--base {
+  grid-column: 1 / 9;
+  grid-row: 1;
+  z-index: 1;
+}
+
+.ws-ov-plate--front-left {
+  grid-column: 1 / 5;
+  grid-row: 2;
+  margin-top: clamp(-8rem, -12vw, -12rem);
+  z-index: 3;
+}
+
+.ws-ov-plate--float-right {
+  grid-column: 8 / 13;
+  grid-row: 1;
+  margin-top: clamp(5rem, 10vw, 10.5rem);
+  z-index: 2;
+}
+
+.ws-ov-plate--sub-right {
+  grid-column: 6 / 12;
+  grid-row: 2;
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+  z-index: 1;
+}
+
+.ws-ov-plate--front-left .ws-ov-plate__btn,
+.ws-ov-plate--float-right .ws-ov-plate__btn,
+.ws-ov-plate--b-top-left .ws-ov-plate__btn,
+.ws-ov-plate--b-low-right .ws-ov-plate__btn,
+.ws-ov-plate--b-float .ws-ov-plate__btn {
+  outline: 10px solid var(--bg-primary);
+}
+
+/* Cluster B layering */
+.ws-ov-plate--b-base {
+  grid-column: 4 / 13;
+  grid-row: 1;
+  z-index: 1;
+}
+
+.ws-ov-plate--b-top-left {
+  grid-column: 1 / 5;
+  grid-row: 1;
+  margin-top: clamp(3rem, 6vw, 6.5rem);
+  z-index: 3;
+}
+
+.ws-ov-plate--b-low-right {
+  grid-column: 7 / 13;
+  grid-row: 2;
+  margin-top: clamp(-4rem, -7vw, -7rem);
+  z-index: 2;
+}
+
+.ws-ov-plate--b-float {
+  grid-column: 2 / 6;
+  grid-row: 2;
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+  z-index: 3;
+}
+
+/* ==========================================================================
+   Image-Only Minimal Lightbox (Zero Text)
+   ========================================================================== */
+.ws-img-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background-color: rgba(14, 15, 13, 0.94);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.ws-img-lightbox__close,
+.ws-img-lightbox__nav {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background-color: rgba(20, 21, 19, 0.72);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  justify-content: center;
+  z-index: 5;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.ws-img-lightbox__close:hover,
+.ws-img-lightbox__nav:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--text-primary);
+}
+
+.ws-img-lightbox__close {
+  top: clamp(1rem, 2.5vw, 1.75rem);
+  right: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.ws-img-lightbox__nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ws-img-lightbox__nav--prev {
+  left: clamp(0.75rem, 2.5vw, 1.75rem);
+}
+
+.ws-img-lightbox__nav--next {
+  right: clamp(0.75rem, 2.5vw, 1.75rem);
+}
+
+.ws-img-lightbox__frame {
+  max-width: min(1120px, 88vw);
+  max-height: 86vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.ws-img-lightbox__frame img {
+  max-width: 100%;
+  max-height: 84vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* ==========================================================================
+   Tablet Layout (768px – 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .ws-hp-tile--wide,
+  .ws-hp-tile:nth-child(5n + 2) {
+    grid-column: span 7;
+  }
+
+  .ws-hp-tile--std,
+  .ws-hp-tile--sq,
+  .ws-hp-tile:nth-child(5n + 3) {
+    grid-column: span 5;
+  }
+
+  .ws-cin-panel--inset-left,
+  .ws-cin-panel--inset-right {
+    padding-inline: var(--gutter);
+  }
+}
+
+/* ==========================================================================
+   Mobile Dedicated Visual Arrangements (320px – 767px)
+   Preserves 5 distinct compositions without uniform equal grids or overflow
+   ========================================================================== */
+@media (max-width: 767px) {
+  .ws-gal-sec1 {
+    padding-top: calc(var(--nav-height) + 1.25rem);
+    padding-bottom: 3rem;
+  }
+
+  /* Sec 01 mobile: varied 2-column & full-width staggered homepage exhibition */
+  .ws-hp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .ws-hp-tile {
+    border-radius: 14px;
+  }
+
+  .ws-hp-tile--wide,
+  .ws-hp-tile:nth-child(6n + 1) {
+    grid-column: span 2;
+  }
+
+  .ws-hp-tile--std,
+  .ws-hp-tile--sq,
+  .ws-hp-tile:nth-child(5n + 2),
+  .ws-hp-tile:nth-child(5n + 3) {
+    grid-column: span 1;
+  }
+
+  /* Sec 02 mobile: staggered touch-ready interactive collage */
+  .ws-int-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .ws-int-slot {
+    grid-row: auto;
+    margin-top: 0;
+  }
+
+  .ws-int-slot--hero,
+  .ws-int-slot--wide-mid {
+    grid-column: span 2;
+  }
+
+  .ws-int-slot--sq-top,
+  .ws-int-slot--cin-left,
+  .ws-int-slot--land-bot,
+  .ws-int-slot--sq-bot {
+    grid-column: span 1;
+  }
+
+  .ws-int-slot--sq-top {
+    margin-top: 1.5rem;
+  }
+
+  /* Sec 03 mobile: alternating asymmetric masonry rhythm */
+  .ws-m3-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem 0.75rem;
+  }
+
+  .ws-m3-tile {
+    grid-row: auto;
+    margin-top: 0;
+  }
+
+  .ws-m3-tile--p1,
+  .ws-m3-tile--s1,
+  .ws-m3-tile--p2,
+  .ws-m3-tile--s2,
+  .ws-m3-tile--p3,
+  .ws-m3-tile--s3,
+  .ws-m3-tile--l1,
+  .ws-m3-tile--l2,
+  .ws-m3-tile--s4,
+  .ws-m3-tile--c1,
+  .ws-m3-tile--c2 {
+    grid-column: span 1;
+  }
+
+  .ws-m3-tile--s1,
+  .ws-m3-tile--p2,
+  .ws-m3-tile--p3,
+  .ws-m3-tile--s3 {
+    margin-top: 1.75rem;
+  }
+
+  .ws-m3-tile--w1,
+  .ws-m3-tile--w2,
+  .ws-m3-tile--w3 {
+    grid-column: span 2;
+  }
+
+  /* Sec 04 mobile: edge-to-edge & inset wide cinema rhythm */
+  .ws-cin-stack {
+    gap: 2.25rem;
+  }
+
+  .ws-cin-panel--framed {
+    max-width: 100%;
+    padding-inline: var(--gutter);
+  }
+
+  /* Sec 05 mobile: overlapping offset architectural stack with zero horizontal overflow */
+  .ws-ov-cluster {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .ws-ov-plate {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 0;
+  }
+
+  .ws-ov-plate__btn {
+    outline: none !important;
+  }
+
+  .ws-ov-plate--base,
+  .ws-ov-plate--b-base {
+    width: 100%;
+  }
+
+  .ws-ov-plate--front-left,
+  .ws-ov-plate--b-top-left {
+    width: 72%;
+    margin-left: auto;
+    margin-top: -2.25rem;
+    z-index: 3;
+  }
+
+  .ws-ov-plate--front-left .ws-ov-plate__btn,
+  .ws-ov-plate--b-top-left .ws-ov-plate__btn {
+    border: 6px solid var(--bg-primary);
+  }
+
+  .ws-ov-plate--float-right,
+  .ws-ov-plate--b-low-right {
+    width: 82%;
+    margin-right: auto;
+    margin-top: 1.25rem;
+  }
+
+  .ws-ov-plate--sub-right,
+  .ws-ov-plate--b-float {
+    width: 68%;
+    margin-left: auto;
+    margin-top: -1.75rem;
+    z-index: 4;
+  }
+
+  .ws-ov-plate--sub-right .ws-ov-plate__btn,
+  .ws-ov-plate--b-float .ws-ov-plate__btn {
+    border: 6px solid var(--bg-primary);
+  }
+
+  .ws-img-lightbox__frame {
+    max-width: 96vw;
+  }
+
+  .ws-img-lightbox__nav {
+    top: auto;
+    bottom: 1rem;
+    transform: none;
+  }
+
+  .ws-img-lightbox__nav--prev {
+    left: 1rem;
+  }
+
+  .ws-img-lightbox__nav--next {
+    right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ws-m3-tile,
+  .ws-cin-panel__mask,
+  .ws-int-slot__img {
+    clip-path: none !important;
+    transition: none !important;
+  }
 }

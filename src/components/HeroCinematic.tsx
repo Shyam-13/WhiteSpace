@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import './HeroCinematic.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -270,7 +270,6 @@ export function HeroCinematic({ ready = true }: HeroCinematicProps) {
                   <em>{currentSlide.titleItalic}</em>
                   {currentSlide.titleSuffix}
                 </h1>
-                <p className="ws-hero-cine__lead">{currentSlide.subtitle}</p>
               </motion.div>
             </AnimatePresence>
 
@@ -287,7 +286,7 @@ export function HeroCinematic({ ready = true }: HeroCinematicProps) {
           </div>
 
           <div className="ws-hero-cine__right js-hero-enter">
-            {/* Compact 5-slide switcher + scroll cue */}
+            {/* Compact 5-slide switcher */}
             <div className="ws-hero-cine__controls-row">
               <div className="ws-hero-cine__slider-nav" aria-label="Hero showcase slides">
                 <button
@@ -320,11 +319,6 @@ export function HeroCinematic({ ready = true }: HeroCinematicProps) {
                   <ArrowRight size={14} strokeWidth={1.6} />
                 </button>
               </div>
-
-              <a href="#studio-intro" className="ws-hero-cine__scroll">
-                <span>Scroll</span>
-                <ArrowDown size={14} strokeWidth={1.6} className="ws-hero-cine__scroll-arrow" />
-              </a>
             </div>
           </div>
         </div>

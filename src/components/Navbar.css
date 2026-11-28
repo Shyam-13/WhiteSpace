@@ -84,7 +84,7 @@
 .ws-nav__links {
   display: none;
   align-items: center;
-  gap: 2.15rem;
+  gap: 1.25rem;
 }
 
 .ws-nav__link {
@@ -92,10 +92,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.015em;
   color: var(--text-secondary);
   padding: 0.5rem 0;
   transition: color 0.3s ease;
@@ -151,21 +151,22 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.65rem 1.25rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   color: var(--text-secondary);
   transition: background-color 0.25s ease, color 0.25s ease, padding-left 0.25s ease;
 }
 
 .ws-nav__dropdown-item--all {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
 .ws-nav__dropdown-item:hover {
   background-color: var(--bg-secondary);
-  color: var(--accent);
+  color: var(--accent-hover);
   padding-left: 1.5rem;
 }
 
@@ -179,13 +180,13 @@
   display: none;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.62rem 1rem;
-  border: 1px solid rgba(168, 139, 99, 0.48);
+  padding: 0.58rem 0.95rem;
+  border: 1px solid rgba(168, 139, 99, 0.5);
   background-color: rgba(168, 139, 99, 0.08);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
   color: var(--text-primary);
   white-space: nowrap;
   transition:
@@ -218,13 +219,13 @@
 .ws-nav__cta {
   display: none;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.62rem 1.05rem;
+  gap: 0.45rem;
+  padding: 0.58rem 1rem;
   border: 1px solid var(--border-light);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
   color: var(--text-primary);
   white-space: nowrap;
   transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
@@ -248,7 +249,7 @@
 @media (min-width: 1024px) {
   .ws-nav__links {
     display: flex;
-    gap: 1.2rem;
+    gap: 1.15rem;
   }
   .ws-nav__cta {
     display: inline-flex;
@@ -260,15 +261,15 @@
 
 @media (min-width: 1240px) {
   .ws-nav__links {
-    gap: 1.85rem;
+    gap: 1.75rem;
   }
   .ws-nav__actions {
-    gap: 0.85rem;
+    gap: 0.8rem;
   }
   .ws-nav__brochure-btn,
   .ws-nav__cta {
-    padding: 0.65rem 1.15rem;
-    font-size: 0.72rem;
+    padding: 0.6rem 1.15rem;
+    font-size: 0.9rem;
   }
 }
 

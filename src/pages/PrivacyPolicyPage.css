@@ -2,10 +2,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--fs-ui);
+  font-weight: 500;
   color: var(--text-secondary);
   margin-bottom: 1.5rem;
   transition: color 0.25s ease;
@@ -49,13 +47,15 @@
 
 .ws-privacy-section h2 {
   margin-bottom: 0.85rem;
+  font-size: var(--fs-h3);
   color: var(--text-primary);
 }
 
 .ws-privacy-section p {
-  font-size: 0.98rem;
-  line-height: 1.78;
+  font-size: var(--fs-body);
+  line-height: 1.68;
   color: var(--text-secondary);
+  max-width: 65ch;
 }
 
 .ws-privacy-inline-link {

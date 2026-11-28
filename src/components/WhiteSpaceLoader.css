@@ -7,80 +7,25 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .ws-loader__inner {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.ws-loader__svg {
-  width: clamp(160px, 24vw, 230px);
-  height: auto;
-  margin-bottom: 1.45rem;
-}
-
-.ws-loader__line {
-  stroke-dasharray: 140;
-  stroke-dashoffset: 140;
-}
-
-.ws-loader__line--left {
-  animation: wsDrawLine 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
-}
-
-.ws-loader__line--top {
-  animation: wsDrawLine 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
-}
-
-.ws-loader__line--right {
-  animation: wsDrawLine 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
-}
-
-.ws-loader__shadow {
-  opacity: 0;
-  transform-origin: 88px 128px;
-  transform: scaleX(0.65);
-  animation: wsFadeShadow 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.78s forwards;
-}
-
-.ws-loader__wordmark {
-  display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(1.25rem, 3vw, 2.25rem);
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-size: clamp(1.1rem, 2.2vw, 1.58rem);
-  color: #20211f;
+  width: 100%;
+  max-width: min(390px, 78vw);
 }
 
-.ws-loader__word {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.55rem, 1.45vw, 1.15rem);
-}
-
-.ws-loader__char {
-  display: inline-block;
-  opacity: 0;
-  transform: translateY(8px);
-  animation: wsFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.ws-loader__subline {
-  margin-top: 0.9rem;
-  font-family: var(--font-sans);
-  font-size: clamp(0.62rem, 0.92vw, 0.74rem);
-  font-weight: 500;
-  letter-spacing: 0.42em;
-  color: #4f504b;
-  opacity: 0;
-  transform: translateY(6px);
-  animation: wsFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s forwards;
+.ws-loader__logo-img {
+  display: block;
+  width: 100%;
+  max-width: clamp(220px, 34vw, 370px);
+  height: auto;
+  aspect-ratio: 556 / 297;
+  object-fit: contain;
+  user-select: none;
 }
 
 .ws-loader__skip {
@@ -97,38 +42,4 @@
 
 .ws-loader__skip:hover {
   color: var(--text-primary);
-}
-
-@keyframes wsDrawLine {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes wsFadeShadow {
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
-@keyframes wsFadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ws-loader__line {
-    stroke-dashoffset: 0;
-    animation: none;
-  }
-  .ws-loader__shadow,
-  .ws-loader__char,
-  .ws-loader__subline {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
 }

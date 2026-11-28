@@ -671,20 +671,13 @@ export function VirtualBrochureModal({ open, onClose }: VirtualBrochureModalProp
 
                   <div className="ws-cover__top">
                     <div className="ws-cover__brand">
-                      <svg
-                        className="ws-cover__brand-mark"
-                        viewBox="0 0 46 42"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <polygon points="10,34 27,28 40,35 21,39" fill="#A88B63" fillOpacity="0.34" />
-                        <path d="M10 34V6L27 12.5V28" stroke="#F7F7F5" strokeWidth="2.1" strokeLinecap="square" />
-                        <path d="M27 12.5V28" stroke="#D9BE97" strokeWidth="1.2" />
-                      </svg>
-                      <div>
-                        <span className="ws-cover__brand-title">W H I T E &nbsp;S P Λ C E</span>
-                        <span className="ws-cover__brand-sub">{COMPANY_INFO.tagline}</span>
-                      </div>
+                      <img
+                        src="/img/whitespace-logo-white.png"
+                        alt="WHITESPACE — Design and Build"
+                        width={556}
+                        height={297}
+                        className="ws-cover__logo-img"
+                      />
                     </div>
                     <span className="ws-cover__issue">Studio Folio</span>
                   </div>

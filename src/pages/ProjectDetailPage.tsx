@@ -224,7 +224,7 @@ export function ProjectDetailPage() {
                       <span className="ws-case-tile__cat">{rel.categoryName}</span>
                       <span className="ws-case-tile__frames">{rel.gallery.length} Frames</span>
                     </div>
-                    <h3 className="ws-case-tile__title font-display">{rel.displayTitle}</h3>
+                    <h3 className="ws-case-tile__title">{rel.displayTitle}</h3>
                     <p className="ws-case-tile__desc">{rel.propertyType}</p>
                   </div>
                 </Link>

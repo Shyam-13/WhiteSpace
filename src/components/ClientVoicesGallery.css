@@ -1,6 +1,6 @@
 .ws-voices-curved {
   position: relative;
-  background-color: var(--bg-secondary);
+  background-color: #ffffff;
   padding-block: clamp(4.5rem, 8.5vw, 7.25rem);
   border-top: 1px solid var(--border-light);
   overflow: hidden;
@@ -110,17 +110,16 @@
 }
 
 .ws-voices-curved__tag {
-  font-size: 0.64rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent-hover);
 }
 
 .ws-voices-curved__quote {
   margin: 0;
-  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
-  line-height: 1.52;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1.35vw, 1.3rem);
+  line-height: 1.48;
   color: var(--text-primary);
   display: -webkit-box;
   -webkit-line-clamp: 5;
@@ -159,14 +158,14 @@
 
 .ws-voices-curved__author strong {
   display: block;
-  font-size: 0.9rem;
+  font-size: var(--fs-small);
   font-weight: 600;
   color: var(--text-primary);
 }
 
 .ws-voices-curved__author span {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
@@ -189,10 +188,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: var(--fs-ui);
+  font-weight: 500;
   color: var(--text-primary);
   padding-bottom: 3px;
   border-bottom: 1px solid var(--text-primary);
