@@ -205,7 +205,7 @@
   white-space: nowrap;
 }
 
-/* About Studio Band — Editorial Split + Architectural Diptych */
+/* About Studio Band — Editorial Split */
 .ws-about-band {
   padding-block: clamp(4rem, 9vw, 7.5rem);
   background-color: var(--bg-primary);
@@ -216,8 +216,6 @@
   grid-template-columns: 1fr;
   gap: 2rem;
   align-items: start;
-  padding-bottom: clamp(2.5rem, 5vw, 4rem);
-  border-bottom: 1px solid var(--border-light);
 }
 
 @media (min-width: 960px) {
@@ -238,62 +236,6 @@
 
 .ws-about-band__cta-row {
   margin-top: 1.85rem;
-}
-
-.ws-about-band__diptych {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  align-items: start;
-}
-
-@media (min-width: 960px) {
-  .ws-about-band__diptych {
-    grid-template-columns: 1.35fr 0.85fr;
-    gap: 3rem;
-  }
-}
-
-.ws-about-band__photo-wide {
-  aspect-ratio: 4 / 3;
-}
-
-@media (min-width: 960px) {
-  .ws-about-band__photo-wide {
-    aspect-ratio: 16 / 12;
-  }
-}
-
-.ws-about-band__side-col {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-}
-
-.ws-about-band__photo-detail {
-  aspect-ratio: 4 / 3;
-}
-
-.ws-about-band__disciplines {
-  border-top: 1px solid var(--border-light);
-}
-
-.ws-about-band__disc-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.95rem 0;
-  border-bottom: 1px solid var(--border-light);
-  font-family: var(--font-sans);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.ws-about-band__disc-item span:last-child {
-  color: var(--accent-hover);
-  font-weight: 600;
 }
 
 /* Services Interactive Index (Desktop Spotlight + Mobile Accordion) */

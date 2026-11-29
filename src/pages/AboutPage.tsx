@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import './AboutPage.css';
@@ -21,64 +22,107 @@ interface DifferenceFeature {
   description: string;
 }
 
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 const APPROACH_STAGES: ProcessStage[] = [
   {
     number: '01',
     title: 'Understand',
     description:
-      'We begin by understanding your requirements, lifestyle, preferences, aspirations and project goals.',
+      'We study site conditions, lifestyle or workplace workflows, project budgets, and architectural goals across Rajkot, Gujarat.',
   },
   {
     number: '02',
-    title: 'Plan & Design',
+    title: 'Architectural Planning & Design',
     description:
-      'We develop thoughtful design concepts and practical plans that balance creativity, functionality and the needs of your space.',
+      'We craft detailed spatial plans, structural engineering layouts, 3D visuals, and bespoke interior material palettes.',
   },
   {
     number: '03',
-    title: 'Build & Execute',
+    title: 'Construction & Execution',
     description:
-      'Our coordinated design and execution teams work together to bring the approved vision to life with attention to detail.',
+      'Our in-house civil engineers and craft teams execute structural works, MEP services, and custom joinery with close site coordination.',
   },
   {
     number: '04',
-    title: 'Deliver',
+    title: 'Turnkey Handover',
     description:
-      'We focus on the finishing details and overall experience, ensuring the completed space reflects the intent behind its design.',
+      'We inspect every surface, lighting fixture, and interior detail to deliver a ready-to-use space faithful to the approved design.',
   },
 ];
 
 const DIFFERENCE_ITEMS: DifferenceFeature[] = [
   {
     number: '01',
-    title: 'Design & Execution Together',
+    title: 'Unified Design & Build',
     description:
-      'Design and execution teams collaborate under one roof to maintain consistency throughout the project.',
+      'Architects, interior designers, and civil engineers collaborate under one roof — maintaining clear design intent from first sketch to handover.',
   },
   {
     number: '02',
-    title: 'People-Centred Design',
+    title: '50+ Projects Since 2018',
     description:
-      'Every space begins with understanding the people who will live, work and experience it.',
+      'With roots established in 2018 as Aarambh Consulting Engineering, we bring proven experience across 50+ homes, bungalows, and offices.',
   },
   {
     number: '03',
-    title: 'Attention to Every Detail',
+    title: 'Turnkey Construction Solutions',
     description:
-      'From the initial concept to the final finishes, we value clarity, coordination and thoughtful detailing.',
+      'Single-point accountability across civil construction services, material sourcing, interior execution, and quality supervision.',
   },
   {
     number: '04',
-    title: 'A Seamless Journey',
+    title: 'Built Around People',
     description:
-      'We bring different stages of the project together to make the process simpler and more transparent for our clients.',
+      'Honest timelines, durable specifications, and personalized residential & commercial interior design tailored to Rajkot clients.',
+  },
+];
+
+const ABOUT_FAQS: FaqItem[] = [
+  {
+    question: 'What services does White Space offer?',
+    answer:
+      'White Space offers comprehensive architecture & interior design in Rajkot, covering architectural planning & design, 3D visualization, residential & commercial interior design, structural civil construction services, renovation, and turnkey construction solutions.',
+  },
+  {
+    question: 'Where is White Space located?',
+    answer:
+      'White Space is located at 1st floor, Akshar Heights, opp. Pedak Road, Arya Nagar, Rajkot, Gujarat (360003). We serve residential and commercial clients throughout Rajkot and surrounding areas across Gujarat.',
+  },
+  {
+    question: 'What makes White Space different from other architecture and interior design firms?',
+    answer:
+      'Guided by our philosophy — "One Team. One Vision. Complete Execution." — our studio brings architectural design, interior planning, civil engineering, and on-site construction & execution together under a single coordinated team rather than splitting responsibility across disconnected vendors.',
+  },
+  {
+    question: 'Does White Space provide turnkey construction solutions?',
+    answer:
+      'Yes. As an integrated design and build company, we deliver end-to-end turnkey construction solutions — handling soil and structural planning, civil construction, electrical and plumbing works, custom cabinetry, finishing, and final handover.',
+  },
+  {
+    question: 'Does White Space work on residential and commercial projects?',
+    answer:
+      'Yes. We handle both residential & commercial interior design and architectural builds across Rajkot, Gujarat — including luxury flats, tenements, independent bungalows, corporate offices, retail spaces, and hospitality renovations.',
+  },
+  {
+    question: 'When was White Space established?',
+    answer:
+      'The practice was established in 2018 in Rajkot as Aarambh Consulting Engineering. After building a strong civil engineering track record and completing 50+ projects, the studio evolved into White Space — Design and Build.',
+  },
+  {
+    question: 'Why choose a design-and-build approach?',
+    answer:
+      'A design-and-build model eliminates gaps between paper drawings and site execution, gives homeowners and businesses a single point of contact, streamlines schedules and costs, and protects architectural quality at every build milestone.',
   },
 ];
 
 export function AboutPage() {
   useDocumentTitle(
-    'About White Space | Architecture & Interior Design Studio',
-    'Discover White Space, established in 2018 as Aarambh Consulting Engineering. Explore our approach to architecture, interior design and integrated design and execution.',
+    'About White Space | Architecture & Interior Design in Rajkot',
+    'Discover White Space, a Rajkot-based architecture, interior design and civil works firm offering integrated design and turnkey construction solutions since 2018.',
     {
       canonicalPath: '/about',
       ogImage: '/img/properties/7/1.webp',
@@ -87,35 +131,51 @@ export function AboutPage() {
   );
 
   const pageRef = useRef<HTMLDivElement>(null);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
-  // LocalBusiness JSON-LD structured data strictly from verified studio details
+  // LocalBusiness + FAQPage JSON-LD structured data
   useEffect(() => {
     const origin = window.location.origin;
     const schema = {
       '@context': 'https://schema.org',
-      '@type': 'ArchitecturalFirm',
-      name: 'WHITE SPACE — Design and Build',
-      alternateName: 'Aarambh Consulting Engineering',
-      foundingDate: '2018',
-      description:
-        'Architecture and interior design studio integrating spatial planning, residential and commercial interior design, construction and execution under one roof in Rajkot, Gujarat.',
-      url: `${origin}/about`,
-      image: `${origin}/img/properties/7/1.webp`,
-      telephone: COMPANY_INFO.phone,
-      email: COMPANY_INFO.email,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress:
-          '1st floor, Akshar Heights, 120, opp. Pedak Road, 2-Gandhi Smruti Society, Patel Nagar, Arya Nagar',
-        addressLocality: 'Rajkot',
-        addressRegion: 'Gujarat',
-        postalCode: '360003',
-        addressCountry: 'IN',
-      },
-      areaServed: {
-        '@type': 'Place',
-        name: 'Rajkot, Gujarat',
-      },
+      '@graph': [
+        {
+          '@type': 'ArchitecturalFirm',
+          name: 'WHITE SPACE — Design and Build',
+          alternateName: 'Aarambh Consulting Engineering',
+          foundingDate: '2018',
+          description:
+            'Rajkot-based architecture, interior design and civil construction firm offering integrated architectural planning, residential and commercial interior design, and turnkey construction solutions since 2018.',
+          url: `${origin}/about`,
+          image: `${origin}/img/properties/7/1.webp`,
+          telephone: COMPANY_INFO.phone,
+          email: COMPANY_INFO.email,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress:
+              '1st floor, Akshar Heights, 120, opp. Pedak Road, 2-Gandhi Smruti Society, Patel Nagar, Arya Nagar',
+            addressLocality: 'Rajkot',
+            addressRegion: 'Gujarat',
+            postalCode: '360003',
+            addressCountry: 'IN',
+          },
+          areaServed: {
+            '@type': 'Place',
+            name: 'Rajkot, Gujarat',
+          },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: ABOUT_FAQS.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        },
+      ],
     };
 
     const script = document.createElement('script');
@@ -210,7 +270,7 @@ export function AboutPage() {
         <div className="ws-about-hero__media" aria-hidden="true">
           <img
             src="/img/properties/7/1.webp"
-            alt="Open-plan architectural living and dining room designed by White Space in Rajkot"
+            alt="Architecture and interior design living space crafted by White Space in Rajkot, Gujarat"
             className="ws-about-hero__img"
             decoding="async"
           />
@@ -219,13 +279,13 @@ export function AboutPage() {
 
         <div className="container ws-about-hero__inner">
           <h1 id="about-page-h1" className="ws-about-hero__label js-about-hero-in">
-            About White Space
+            Architecture &amp; Interior Design in Rajkot
           </h1>
           <h2 className="display-xl ws-about-hero__title js-about-hero-in">
-            From a Vision to a Space <em>You Call Your Own.</em>
+            One Team. One Vision. <em>Complete Execution.</em>
           </h2>
           <p className="ws-about-hero__lead js-about-hero-in">
-            We bring design, planning and execution together to create thoughtful spaces that reflect the people who live and work in them.
+            An integrated design and build company in Rajkot, Gujarat delivering architectural planning &amp; design, bespoke interiors, civil construction services, and turnkey execution since 2018.
           </p>
         </div>
       </section>
@@ -237,22 +297,22 @@ export function AboutPage() {
             <div className="ws-about-story__content js-about-reveal">
               <span className="eyebrow">Our Story</span>
               <h2 id="about-story-h2" className="display-lg ws-about-story__heading">
-                A Journey Built Around <em>One Vision.</em>
+                From Aarambh Consulting Engineering to <em>White Space.</em>
               </h2>
 
               <div className="ws-about-story__prose">
                 <p>
-                  White Space began its journey in 2018 as Aarambh Consulting Engineering, founded on a simple belief: designing a space and bringing it to life should be a seamless experience.
+                  White Space began its journey in 2018 in Rajkot, Gujarat as Aarambh Consulting Engineering, founded on a practical conviction: great architecture and reliable construction should never operate in silos.
                 </p>
                 <p>
-                  With a foundation in civil construction, we understood the challenges that often exist between architectural design and on-site execution. Clients frequently had to coordinate with separate designers, contractors and execution teams, making it difficult to maintain a consistent vision throughout the process.
+                  With a deep foundation in civil construction services, we witnessed how fragmented workflows between standalone architects, interior designers in Rajkot, and separate site contractors often compromised timelines, budgets, and finished build quality.
                 </p>
-                <p>We saw an opportunity to make things different.</p>
+                <p>We built our practice around a unified alternative.</p>
                 <p>
-                  By bringing design and execution together under one roof, we created a collaborative approach where every stage of a project works towards the same vision — from the first concept to the final detail.
+                  By integrating architectural planning &amp; design, residential &amp; commercial interior design, and disciplined construction &amp; execution under one roof, every project moves forward with cohesive clarity.
                 </p>
                 <p>
-                  After successfully completing 50+ projects, we evolved into White Space — a new identity that reflects our ambition to grow, explore new possibilities and create meaningful spaces around the people who experience them.
+                  After successfully completing 50+ projects across Rajkot and Gujarat, our studio evolved into White Space — an architecture firm in Rajkot dedicated to turning client ideas into enduring built spaces through turnkey construction solutions.
                 </p>
               </div>
 
@@ -272,7 +332,7 @@ export function AboutPage() {
               <div className="ws-about-story__frame image-frame">
                 <img
                   src="/img/properties/2/4.webp"
-                  alt="Residential interior staircase, brass mirror feature wall and dining design built by White Space"
+                  alt="Residential interior staircase, brass mirror wall and dining design built in Rajkot by White Space"
                   loading="lazy"
                   decoding="async"
                 />
@@ -285,7 +345,7 @@ export function AboutPage() {
                 </div>
                 <div className="ws-about-milestone">
                   <span className="ws-about-milestone__value font-display">50+</span>
-                  <span className="ws-about-milestone__label">Projects Completed</span>
+                  <span className="ws-about-milestone__label">Turnkey Projects Completed</span>
                 </div>
               </div>
             </div>
@@ -300,22 +360,22 @@ export function AboutPage() {
             <div>
               <span className="eyebrow">Our Philosophy</span>
               <h2 id="about-philosophy-h2" className="display-lg ws-about-philosophy__heading">
-                Every Space Has a Story. <em>Every Story Is Different.</em>
+                One Team. One Vision. <em>Complete Execution.</em>
               </h2>
             </div>
 
             <div className="ws-about-philosophy__prose">
               <p>
-                We believe a well-designed space should reflect the people who call it their own.
+                Every lasting space starts with understanding the lifestyle, culture, and daily rhythm of the people who will inhabit it.
               </p>
               <p>
-                A home is more than walls and furniture. It represents a person&apos;s lifestyle, culture, preferences and aspirations. The same philosophy applies to every workplace and commercial environment.
+                Whether crafting a serene family residence or a productive corporate office, our architecture &amp; interior design in Rajkot aligns aesthetic restraint with practical spatial planning and structural integrity.
               </p>
               <p>
-                Whether it is the warmth of a traditional Gujarati home or the distinctive character of a Kerala-inspired space, we believe design should adapt to the people — never the other way around.
+                Because our designers and civil engineering teams collaborate continuously, material specifications, lighting layouts, and custom millwork are resolved early — protecting design intent all the way through construction &amp; execution.
               </p>
               <p>
-                Our approach begins with understanding how you live, work and experience a space. We then translate those insights into thoughtful designs that balance aesthetics, functionality and individuality.
+                The result is residential &amp; commercial interior design that feels timeless, functional, and distinctly yours.
               </p>
             </div>
           </header>
@@ -325,14 +385,14 @@ export function AboutPage() {
               <div className="ws-about-philosophy__img-wrap image-frame">
                 <img
                   src="/img/carousel-6.webp"
-                  alt="Residential interior design crafted with warm walnut woodwork and soft natural daylight"
+                  alt="Residential interior design crafted in Rajkot with warm walnut woodwork and natural daylight"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
               <figcaption className="ws-about-philosophy__caption">
-                <span>Residential Interior Design</span>
-                <span>Personal warmth shaped through natural light &amp; timber detailing</span>
+                <span>Residential &amp; Commercial Interior Design</span>
+                <span>Tailored spatial warmth shaped for modern living in Rajkot, Gujarat</span>
               </figcaption>
             </figure>
 
@@ -340,14 +400,14 @@ export function AboutPage() {
               <div className="ws-about-philosophy__img-wrap image-frame">
                 <img
                   src="/img/carousel-8.webp"
-                  alt="Minimalist stone cladding, custom vanity and illuminated mirror interior crafted by White Space"
+                  alt="Minimalist stone vanity and halo pendant architectural detailing by White Space"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
               <figcaption className="ws-about-philosophy__caption">
-                <span>Crafted Materiality</span>
-                <span>Honest finishes tailored for comfort &amp; longevity</span>
+                <span>Crafted Civil &amp; Interior Detailing</span>
+                <span>Honest finishes backed by precision engineering &amp; execution</span>
               </figcaption>
             </figure>
           </div>
@@ -359,19 +419,19 @@ export function AboutPage() {
         <div className="container">
           <div className="ws-about-approach__top js-about-reveal">
             <div className="ws-about-approach__title-col">
-              <span className="eyebrow">Our Approach</span>
+              <span className="eyebrow">Design &amp; Build Approach</span>
               <h2 id="about-approach-h2" className="display-lg ws-about-approach__heading">
-                One Vision. <em>From Concept to Completion.</em>
+                Integrated Planning to <em>Turnkey Completion.</em>
               </h2>
             </div>
 
             <div className="ws-about-approach__copy-col">
-              <p>A great design deserves an equally thoughtful execution.</p>
+              <p>Thoughtful architecture deserves equally disciplined site delivery.</p>
               <p>
-                At White Space, our designers and execution teams work together throughout the project journey. This collaboration helps ensure that every idea is understood, every detail is considered and the original vision is carried through to the final outcome.
+                As an experienced architecture firm in Rajkot and design and build company, White Space manages every technical and creative milestone under one accountable roof — from architectural planning &amp; design and civil construction services to custom interiors.
               </p>
               <p>
-                From initial planning and design development to construction and execution, we bring the entire process together under one coordinated approach.
+                By connecting design development directly with construction &amp; execution, our turnkey construction solutions give clients predictable timelines, transparent budgets, and effortless peace of mind.
               </p>
               <Link to="/services" className="ws-about-inline-link">
                 <span>Explore Design &amp; Build Capabilities</span>
@@ -405,7 +465,7 @@ export function AboutPage() {
             <div>
               <span className="eyebrow">The White Space Difference</span>
               <h2 id="about-diff-h2" className="display-lg ws-about-diff__heading">
-                Thoughtfully Designed. <em>Carefully Executed.</em>
+                Trusted Architecture &amp; <em>Turnkey Execution in Rajkot.</em>
               </h2>
             </div>
             <Link to="/projects" className="btn-editorial">
@@ -431,7 +491,7 @@ export function AboutPage() {
         <div className="ws-about-closing__media" aria-hidden="true">
           <img
             src="/img/carousel-4.webp"
-            alt="Luxury residential living room architecture and interior design by White Space"
+            alt="Luxury residential living room architecture and interior design by White Space in Rajkot"
             loading="lazy"
             decoding="async"
           />
@@ -439,18 +499,78 @@ export function AboutPage() {
         </div>
 
         <div className="container ws-about-closing__inner js-about-reveal">
-          <span className="eyebrow ws-about-closing__eyebrow">Architecture &amp; Interior Design Studio</span>
+          <span className="eyebrow ws-about-closing__eyebrow">White Space · Rajkot, Gujarat</span>
           <h2 id="about-closing-h2" className="display-lg ws-about-closing__heading">
-            We Don&apos;t Just Design Spaces. <em>We Bring Your Vision to Life.</em>
+            Ready to Shape Your Space? <em>Build With Clarity.</em>
           </h2>
           <p className="ws-about-closing__lead">
-            Every project begins with an idea. We bring the people, planning and execution together to turn that idea into a space that feels truly yours.
+            Connect with our interior designers in Rajkot and engineering team for cohesive architectural planning &amp; design, civil works, and turnkey construction solutions.
           </p>
           <div className="ws-about-closing__cta">
             <Link to="/contact" className="btn-editorial btn-editorial--light">
               <span>Let&apos;s Discuss Your Project</span>
               <ArrowUpRight className="btn-arrow" size={16} strokeWidth={1.6} />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7 — Frequently Asked Questions */}
+      <section className="ws-about-faq" aria-labelledby="about-faq-h2">
+        <div className="container">
+          <div className="ws-about-faq__grid">
+            <div className="ws-about-faq__intro js-about-reveal">
+              <span className="eyebrow">Frequently Asked Questions</span>
+              <h2 id="about-faq-h2" className="display-lg ws-about-faq__heading">
+                Answers Around <em>Design &amp; Execution.</em>
+              </h2>
+              <p className="ws-about-faq__lead">
+                Common questions about our architecture &amp; interior design services, civil engineering background, and turnkey process in Rajkot, Gujarat.
+              </p>
+            </div>
+
+            <div className="ws-about-faq__list js-about-reveal">
+              {ABOUT_FAQS.map((faq, idx) => {
+                const isOpen = openFaqIdx === idx;
+                return (
+                  <article
+                    key={faq.question}
+                    className={`ws-about-faq__item${isOpen ? ' is-open' : ''}`}
+                  >
+                    <h3 className="ws-about-faq__q-wrap">
+                      <button
+                        type="button"
+                        className="ws-about-faq__trigger"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaqIdx((prev) => (prev === idx ? null : idx))}
+                      >
+                        <span className="ws-about-faq__num">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="ws-about-faq__q">{faq.question}</span>
+                        <span className="ws-about-faq__icon" aria-hidden="true">
+                          <ChevronDown size={18} strokeWidth={1.6} />
+                        </span>
+                      </button>
+                    </h3>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          className="ws-about-faq__panel"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                          <p className="ws-about-faq__answer">{faq.answer}</p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

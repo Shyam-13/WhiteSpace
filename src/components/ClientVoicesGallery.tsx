@@ -284,9 +284,9 @@ export function ClientVoicesGallery() {
         <div className="container">
           <div className="ws-voices-curved__head js-cv-head-reveal">
             <div>
-              <span className="eyebrow">Client Voices</span>
+              <span className="eyebrow">Client Voices · Rajkot, Gujarat</span>
               <h2 className="display-lg ws-voices-curved__title">
-                Trusted by Homeowners &amp; <em>Businesses</em>
+                Trusted Design &amp; Build Partner in <em>Rajkot</em>
               </h2>
             </div>
 

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
-import { ABOUT_CONTENT, SERVICES } from '../data/siteData';
+import { ABOUT_CONTENT, COMPANY_INFO, SERVICES } from '../data/siteData';
 import { ProjectRecord, loadPortfolioData } from '../data/portfolio';
 import { HeroCinematic } from '../components/HeroCinematic';
 import { CircularPerspectives } from '../components/CircularPerspectives';
@@ -21,8 +21,13 @@ interface HomePageProps {
 
 export function HomePage({ ready = true }: HomePageProps) {
   useDocumentTitle(
-    'WHITE SPACE — Design and Build | Architecture, Interior Design & Turnkey Studio',
-    'WHITE SPACE — Design and Build specializes in modern architecture, structural planning, 3D visualization, bespoke interior design, renovation, and turnkey construction.'
+    'White Space | Architecture & Interior Designers in Rajkot',
+    'White Space offers architecture, interior design, civil construction and turnkey solutions in Rajkot, Gujarat. From planning to execution, we bring your vision to life.',
+    {
+      canonicalPath: '/',
+      ogImage: '/img/carousel-4.webp',
+      ogType: 'website',
+    }
   );
 
   const pageRef = useRef<HTMLDivElement>(null);
@@ -35,6 +40,47 @@ export function HomePage({ ready = true }: HomePageProps) {
     loadPortfolioData()
       .then((data) => setProjects(data.projects))
       .catch(() => setProjects([]));
+  }, []);
+
+  // LocalBusiness ArchitecturalFirm JSON-LD for local search visibility in Rajkot, Gujarat
+  useEffect(() => {
+    const origin = window.location.origin;
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'ArchitecturalFirm',
+      name: 'WHITE SPACE — Design and Build',
+      alternateName: 'Aarambh Consulting Engineering',
+      foundingDate: '2018',
+      description:
+        'White Space offers architecture, interior design, civil construction and turnkey solutions in Rajkot, Gujarat.',
+      url: origin,
+      image: `${origin}/img/carousel-4.webp`,
+      telephone: COMPANY_INFO.phone,
+      email: COMPANY_INFO.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress:
+          '1st floor, Akshar Heights, 120, opp. Pedak Road, 2-Gandhi Smruti Society, Patel Nagar, Arya Nagar',
+        addressLocality: 'Rajkot',
+        addressRegion: 'Gujarat',
+        postalCode: '360003',
+        addressCountry: 'IN',
+      },
+      areaServed: {
+        '@type': 'Place',
+        name: 'Rajkot, Gujarat',
+      },
+    };
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'ws-home-structured-data';
+    script.text = JSON.stringify(schema);
+    document.head.appendChild(script);
+
+    return () => {
+      document.getElementById('ws-home-structured-data')?.remove();
+    };
   }, []);
 
   useEffect(() => {
@@ -183,22 +229,22 @@ export function HomePage({ ready = true }: HomePageProps) {
         <div className="container">
           <div className="ws-intro-band__grid js-reveal-up">
             <div>
-              <span className="eyebrow">WHITE SPACE · DESIGN AND BUILD</span>
+              <span className="eyebrow">Architecture | Interior | Civil Works · Rajkot, Gujarat</span>
               <h2 className="display-md ws-intro-band__lead">
-                Thoughtful architecture, engineered structure, and bespoke interiors crafted from concept to turnkey handover.
+                One Team. One Vision. Complete Execution. Turnkey Solutions from architectural planning &amp; design to final handover.
               </h2>
             </div>
             <div className="ws-intro-band__facts">
               <div className="ws-stat">
                 <span
                   className="ws-stat__num font-display js-count-num"
-                  data-target="10"
+                  data-target="50"
                   data-decimals="0"
                   data-suffix="+"
                 >
-                  10+
+                  50+
                 </span>
-                <span className="ws-stat__label">Years of Practice</span>
+                <span className="ws-stat__label">Projects Completed</span>
               </div>
               <div className="ws-stat">
                 <span
@@ -213,12 +259,13 @@ export function HomePage({ ready = true }: HomePageProps) {
               <div className="ws-stat">
                 <span
                   className="ws-stat__num font-display js-count-num"
-                  data-target={projects.length || 8}
+                  data-target={8}
                   data-decimals="0"
+                  data-suffix="+"
                 >
-                  {projects.length || 8}
+                  8+
                 </span>
-                <span className="ws-stat__label">Featured Works</span>
+                <span className="ws-stat__label">Years Since 2018</span>
               </div>
             </div>
           </div>
@@ -231,8 +278,8 @@ export function HomePage({ ready = true }: HomePageProps) {
         <div className="container">
           <div className="ws-section-head js-reveal-up">
             <div>
-              <span className="eyebrow">Selected Portfolio</span>
-              <h2 className="display-lg ws-section-title">Architectural Works &amp; Interiors</h2>
+              <span className="eyebrow">Selected Portfolio · Rajkot, Gujarat</span>
+              <h2 className="display-lg ws-section-title">Architecture, Interior Design &amp; Built Works</h2>
             </div>
             <Link to="/projects" className="btn-editorial" data-cursor="ALL">
               <span>View All Projects</span>
@@ -251,7 +298,7 @@ export function HomePage({ ready = true }: HomePageProps) {
                 <div className="ws-project-card__media image-frame js-clip-reveal">
                   <img
                     src={project.mainImagePath}
-                    alt={project.displayTitle}
+                    alt={`${project.displayTitle} — Architecture and interior design by White Space in Rajkot`}
                     loading={index < 2 ? 'eager' : 'lazy'}
                     decoding="async"
                   />
@@ -278,7 +325,7 @@ export function HomePage({ ready = true }: HomePageProps) {
       {/* 4. Curated Perspectives — Panoramic Curved Architectural Image Gallery */}
       <CircularPerspectives />
 
-      {/* 5. About WHITE SPACE — Editorial Split & Diptych Composition */}
+      {/* 5. About WHITE SPACE — Editorial Split Composition */}
       <section className="ws-about-band">
         <div className="container">
           <div className="ws-about-band__top js-reveal-up">
@@ -301,41 +348,6 @@ export function HomePage({ ready = true }: HomePageProps) {
               </div>
             </div>
           </div>
-
-          <div className="ws-about-band__diptych">
-            <div className="ws-about-band__photo-wide image-frame js-clip-reveal">
-              <img
-                src={ABOUT_CONTENT.images[0]}
-                alt="WHITE SPACE open staircase, brass mirror wall, and marble dining interior"
-                loading="lazy"
-              />
-            </div>
-
-            <div className="ws-about-band__side-col js-reveal-up">
-              <div className="ws-about-band__photo-detail image-frame js-clip-reveal">
-                <img
-                  src={ABOUT_CONTENT.images[1]}
-                  alt="WHITE SPACE minimalist stone vanity and halo pendant detailing"
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="ws-about-band__disciplines">
-                <div className="ws-about-band__disc-item">
-                  <span>Architecture &amp; Planning</span>
-                  <span>01</span>
-                </div>
-                <div className="ws-about-band__disc-item">
-                  <span>Interior Architecture</span>
-                  <span>02</span>
-                </div>
-                <div className="ws-about-band__disc-item">
-                  <span>Turnkey Construction</span>
-                  <span>03</span>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -344,10 +356,10 @@ export function HomePage({ ready = true }: HomePageProps) {
         <div className="container">
           <div className="ws-section-head js-reveal-up">
             <div>
-              <span className="eyebrow">Services &amp; Expertise</span>
-              <h2 className="display-lg ws-section-title">Modern Architecture &amp; Interior Design</h2>
+              <span className="eyebrow">Architecture &amp; Interior Design Services</span>
+              <h2 className="display-lg ws-section-title">Design, Civil Works &amp; Turnkey Execution in Rajkot</h2>
               <p className="ws-services-hint">
-                Select any discipline to explore scope, deliverables, and visual craft.
+                Select any service to explore architectural planning, residential &amp; commercial interior design, civil construction services, and turnkey execution.
               </p>
             </div>
             <Link to="/services" className="btn-editorial">

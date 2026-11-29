@@ -294,14 +294,14 @@ export function CircularPerspectives() {
     <section
       ref={sectionRef}
       className="ws-curved-gallery"
-      aria-label="Curated Perspectives Architectural Image Gallery"
+      aria-label="Curated Architecture and Interior Design Perspectives in Rajkot"
     >
       <div className="container">
         <div className="ws-curved-gallery__head js-cp-head-reveal">
           <div>
-            <span className="eyebrow">Curated Perspectives</span>
+            <span className="eyebrow">Curated Perspectives · Rajkot</span>
             <h2 className="display-lg ws-curved-gallery__title">
-              Spaces Designed in <em>Orbital Harmony</em>
+              Architecture &amp; Interior <em>Craft in Harmony</em>
             </h2>
           </div>
 

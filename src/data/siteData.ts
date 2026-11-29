@@ -47,16 +47,16 @@ export const COMPANY_INFO = {
 };
 
 export const ABOUT_CONTENT = {
-  eyebrow: 'About WHITE SPACE',
-  headline: 'A Design and Build Studio for Architecture That Endures',
+  eyebrow: 'Design and Build Company · Rajkot, Gujarat',
+  headline: 'Founded in 2018 as Aarambh Consulting Engineering',
   paragraphs: [
-    'At WHITE SPACE, we specialize in creating modern, elegant, and functional architectural designs that bring your vision to life. With a passion for spatial clarity and a commitment to quality, we ensure every project blends aesthetic restraint with practical engineering.',
-    'For over 10+ years, our team has partnered with homeowners, businesses, and communities to deliver innovative architecture, sustainable structures, and refined interiors. From initial concept and 3D visualization to turnkey construction, every detail reflects comfort, precision, and durability.',
+    'At White Space, a leading architecture firm in Rajkot, we bring Architecture, Interior Design, and Civil Works together under one accountable roof — guided by one core promise: One Team. One Vision. Complete Execution. Turnkey Solutions.',
+    'Established in 2018 as Aarambh Consulting Engineering and backed by 50+ completed projects across Rajkot, Gujarat, our studio delivers architectural planning & design, residential interior design, commercial interior design, and civil construction services from concept through final handover.',
   ],
-  trustEyebrow: 'Why Choose WHITE SPACE',
+  trustEyebrow: 'Why Choose White Space',
   trustHeadline: 'Crafted Through Design, Engineering & Turnkey Execution',
   trustLead:
-    'We believe trust is built through clarity, craftsmanship, and accountability. By uniting architectural design, structural strategy, and disciplined project execution under one studio, we deliver spaces without compromise.',
+    'With 50+ projects delivered since 2018, we unite architectural planning, civil works in Rajkot, and interior craftsmanship under one cohesive team for predictable timelines and uncompromised quality.',
   images: ['/img/properties/2/4.webp', '/img/carousel-8.webp'],
 };
 
@@ -111,60 +111,60 @@ export const SERVICES: ServiceItem[] = [
     id: 'architecture',
     number: '01',
     title: 'Architecture',
-    subtitle: 'Structural & Spatial Form',
+    subtitle: 'Architectural Planning & Design',
     description:
-      'We design innovative, functional, and sustainable spaces that bring your vision to life with a balance of beauty and practicality.',
+      'As an established architecture firm in Rajkot, we craft climate-responsive layouts, structural concepts, and modern elevations balancing beauty and longevity.',
     deliverables: ['Conceptual Massing & Elevation', 'Structural Coordination', 'Working Drawings & Detailing'],
     image: '/img/properties/2/4.webp',
   },
   {
     id: '3d-animation',
     number: '02',
-    title: '3D Animation',
-    subtitle: 'Photorealistic Visualization',
+    title: '3D Visualization',
+    subtitle: 'Photorealistic Walkthroughs',
     description:
-      'Experience your project before construction with realistic 3D models, walkthroughs, and visualizations for confident decision-making.',
-    deliverables: ['3D Exterior & Interior Renders', 'Walkthrough Animations', 'Live Interactive Design Preview'],
+      'Experience your residential or commercial build before civil work begins with realistic 3D models, daylight studies, and interior walkthroughs.',
+    deliverables: ['3D Exterior & Interior Renders', 'Walkthrough Animations', 'Material & Lighting Previews'],
     image: '/img/properties/7/2.webp',
   },
   {
     id: 'house-planning',
     number: '03',
     title: 'House Planning',
-    subtitle: 'Smart Residential Layouts',
+    subtitle: 'Smart Spatial Engineering',
     description:
-      'Smart and detailed planning for modern homes, ensuring comfort, durability, and efficient use of every square foot of space.',
-    deliverables: ['2D Floor Plans & Circulation', 'Daylight & Ventilation Studies', 'Space Optimization'],
+      'Purposeful architectural planning & design for independent tenements, villas, and apartments across Rajkot, Gujarat — maximizing light, flow, and comfort.',
+    deliverables: ['2D Floor Plans & Circulation', 'Daylight & Ventilation Studies', 'Vastu-Aligned Space Optimization'],
     image: '/img/properties/7/1.webp',
   },
   {
     id: 'interior-design',
     number: '04',
     title: 'Interior Design',
-    subtitle: 'Bespoke Living & Workspaces',
+    subtitle: 'Residential & Commercial Interiors',
     description:
-      'Transform your interiors into stylish, functional, and comfortable spaces that reflect your lifestyle and spatial rhythm.',
-    deliverables: ['Material & Finish Palettes', 'Custom Millwork & Lighting', 'Residential & Office Interiors'],
+      'Our interior designers in Rajkot tailor functional residential interior design and refined commercial interior design for homes, offices, and showrooms.',
+    deliverables: ['Material & Finish Palettes', 'Custom Millwork & Lighting', 'Residential & Commercial Interiors'],
     image: '/img/carousel-4.webp',
   },
   {
     id: 'renovation',
     number: '05',
     title: 'Renovation',
-    subtitle: 'Adaptive Remodeling',
+    subtitle: 'Structural & Interior Renewal',
     description:
-      'Upgrade and reimagine existing structures with modern designs and smart solutions while preserving structural strength and charm.',
-    deliverables: ['Structural Assessment', 'Facade & Spatial Renewal', 'Modern Systems Integration'],
+      'Upgrade existing properties in Rajkot with strengthened civil structures, modernized services, and cohesive contemporary interiors.',
+    deliverables: ['Structural Assessment', 'Facade & Spatial Renewal', 'Modern MEP Integration'],
     image: '/img/carousel-8.webp',
   },
   {
     id: 'construction',
     number: '06',
-    title: 'Construction',
-    subtitle: 'Turnkey Execution',
+    title: 'Civil Works & Construction',
+    subtitle: 'Turnkey Construction Solutions',
     description:
-      'From foundation to finishing, we deliver high-quality construction services with precision, reliability, and on-time execution.',
-    deliverables: ['End-to-End Site Execution', 'Quality & Material Supervision', 'On-Time Turnkey Handover'],
+      'Complete civil construction services and civil works in Rajkot backed by turnkey construction solutions — from foundation excavation to final handover.',
+    deliverables: ['End-to-End Site Execution', 'Civil Construction Supervision', 'On-Time Turnkey Handover'],
     image: '/img/properties/9/3.webp',
   },
 ];
